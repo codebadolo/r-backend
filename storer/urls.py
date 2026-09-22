@@ -41,5 +41,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/users/', include('utilisateurs.urls')),
     path('api/', include('produits.urls')),
+    path('api/', include('commandes.urls')),
+    path('api/', include('livraisons.urls')),
+    path('api/', include('paiements.urls')),
+    path('api/', include('promotions.urls')),
+    path('api/', include('devis.urls')),
+    path('api/', include('avis.urls')),
 
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

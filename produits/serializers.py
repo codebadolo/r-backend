@@ -120,7 +120,7 @@ class ProductDetailSerializer(serializers.ModelSerializer):
     product_type = ProductTypeSerializer(read_only=True)
     attribute_values = ProductAttributeValueReadSerializer(many=True, read_only=True)
     images = ProductImageSerializer(many=True, read_only=True)
-    stocks = StockSerializer(many=True, read_only=True)
+    stocks = StockSerializer(many=True, read_only=True, source='stock_set')
 
     class Meta:
         model = Product
@@ -135,7 +135,7 @@ class ProductCreateUpdateSerializer(serializers.ModelSerializer):
         model = Product
         fields = [
             'id', 'name', 'slug', 'category_id', 'brand_id', 'product_type_id',
-            'description', 'price', 'is_active',
+            'description', 'price', 'tax_rate', 'is_active',
         ]
         
 # Serializer principal produit

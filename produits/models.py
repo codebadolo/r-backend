@@ -32,6 +32,7 @@ class Product(models.Model):
     product_type = models.ForeignKey(ProductType, on_delete=models.PROTECT, related_name='products')
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
+    tax_rate = models.DecimalField(max_digits=5, decimal_places=2, default=18.00, help_text="Taux de TVA en %")
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

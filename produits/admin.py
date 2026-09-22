@@ -9,7 +9,13 @@ from .models import (
 from unfold.admin import ModelAdmin ,TabularInline
 
 
-admin.site.register(Category)
+@admin.register(Category)
+class CategoryAdmin(ModelAdmin):
+    list_display = ('name', 'parent')
+    search_fields = ('name',)
+    autocomplete_fields = ['parent']
+
+
 admin.site.register(Brand)
 
 admin.site.register(ProductImage)

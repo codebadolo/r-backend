@@ -1,4 +1,5 @@
 from rest_framework import generics
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from .models import (
     Category, Brand, ProductType, Product,
     ProductAttribute, ProductAttributeValue,
@@ -25,25 +26,29 @@ from rest_framework.parsers import MultiPartParser, FormParser
 class CategoryListCreateAPIView(generics.ListCreateAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class CategoryRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 # BRAND
 class BrandListCreateAPIView(generics.ListCreateAPIView):
     queryset = Brand.objects.all()
     serializer_class = BrandSerializer
-    parser_classes = (MultiPartParser, FormParser)  # Important pour 
+    parser_classes = (MultiPartParser, FormParser)  # Important pour
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_serializer_context(self):
         return {'request': self.request}
 class BrandRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Brand.objects.all()
     serializer_class = BrandSerializer
-    parser_classes = (MultiPartParser, FormParser)  # Important pour 
+    parser_classes = (MultiPartParser, FormParser)  # Important pour
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_serializer_context(self):
         return {'request': self.request}
@@ -51,27 +56,32 @@ class BrandRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
 class ProductTypeListCreateAPIView(generics.ListCreateAPIView):
     queryset = ProductType.objects.all()
     serializer_class = ProductTypeSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class ProductTypeRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = ProductType.objects.all()
     serializer_class = ProductTypeSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 # PRODUCT ATTRIBUTE
 class ProductAttributeListCreateAPIView(generics.ListCreateAPIView):
     queryset = ProductAttribute.objects.all()
     serializer_class = ProductAttributeSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class ProductAttributeRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = ProductAttribute.objects.all()
     serializer_class = ProductAttributeSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 # PRODUCT ATTRIBUTE VALUE
 class ProductAttributeValueListCreateAPIView(generics.ListCreateAPIView):
     queryset = ProductAttributeValue.objects.all()
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_serializer_class(self):
         if self.request.method in ['POST', 'PUT', 'PATCH']:
@@ -81,6 +91,7 @@ class ProductAttributeValueListCreateAPIView(generics.ListCreateAPIView):
 
 class ProductAttributeValueRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = ProductAttributeValue.objects.all()
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_serializer_class(self):
         if self.request.method in ['PUT', 'PATCH']:
@@ -96,12 +107,14 @@ class ProductAttributeOptionListCreateAPIView(generics.ListCreateAPIView):
     serializer_class = ProductAttributeOptionSerializer
     filter_backends = [DjangoFilterBackend]
     filterset_fields = ['attribute']  # Permet de filtrer par ?attribute=ID
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 
 class ProductAttributeOptionRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = ProductAttributeOption.objects.all()
     serializer_class = ProductAttributeOptionSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 # PRODUCT IMAGE
@@ -109,12 +122,14 @@ class ProductImageListCreateAPIView(generics.ListCreateAPIView):
     queryset = ProductImage.objects.all()
     serializer_class = ProductImageSerializer
     parser_classes = [MultiPartParser, FormParser]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class ProductImageRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = ProductImage.objects.all()
     serializer_class = ProductImageSerializer
     parser_classes = [MultiPartParser, FormParser]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 # WAREHOUSE
@@ -152,6 +167,7 @@ class StockRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
 
 class ProductListCreateAPIView(generics.ListCreateAPIView):
     queryset = Product.objects.all()
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_serializer_class(self):
         if self.request.method == 'POST':
@@ -161,6 +177,7 @@ class ProductListCreateAPIView(generics.ListCreateAPIView):
 
 class ProductRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_serializer_class(self):
         if self.request.method in ['PUT', 'PATCH']:

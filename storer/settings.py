@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     'paiements',
     'promotions',
     'avis',
+    'devis',
     'corsheaders',
            'drf_yasg',
             'django_extensions',
@@ -84,7 +85,12 @@ MIDDLEWARE = [
     'allauth.account.middleware.AccountMiddleware',
 ]
 CORS_ORIGIN_WHITELIST = [
-     'http://localhost:3000'
+     'http://localhost:3000',
+     'http://127.0.0.1:3000',
+     'http://localhost:3004',
+     'http://127.0.0.1:3004',
+     'http://localhost:3005',
+     'http://127.0.0.1:3005',
 ]
 AUTH_USER_MODEL = 'utilisateurs.User'  # ou le nom de votre app suivi du modèle User
 

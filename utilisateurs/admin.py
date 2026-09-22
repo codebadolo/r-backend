@@ -1,7 +1,10 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils.translation import gettext_lazy as _
-from .models import User, Role, UserRole, Permission, RolePermission
+from .models import (
+    User, Role, UserRole, Permission, RolePermission,
+    Pays, FormeJuridique, RegimeFiscal, DivisionFiscale, Adresse, UserTVANumber,
+)
 
 # Personnalisation de l’admin pour le modèle User
 @admin.register(User)
@@ -51,3 +54,41 @@ class RolePermissionAdmin(admin.ModelAdmin):
     list_display = ('role', 'permission')
     list_filter = ('role',)
     search_fields = ('permission__code',)
+
+
+@admin.register(Pays)
+class PaysAdmin(admin.ModelAdmin):
+    list_display = ('nom', 'code')
+    search_fields = ('nom', 'code')
+
+
+@admin.register(FormeJuridique)
+class FormeJuridiqueAdmin(admin.ModelAdmin):
+    list_display = ('nom',)
+    search_fields = ('nom',)
+
+
+@admin.register(RegimeFiscal)
+class RegimeFiscalAdmin(admin.ModelAdmin):
+    list_display = ('nom',)
+    search_fields = ('nom',)
+
+
+@admin.register(DivisionFiscale)
+class DivisionFiscaleAdmin(admin.ModelAdmin):
+    list_display = ('nom',)
+    search_fields = ('nom',)
+
+
+@admin.register(Adresse)
+class AdresseAdmin(admin.ModelAdmin):
+    list_display = ('nom_complet', 'utilisateur', 'utilisation', 'type_client', 'ville', 'pays')
+    list_filter = ('utilisation', 'type_client', 'pays')
+    search_fields = ('nom_complet', 'raison_sociale', 'utilisateur__email')
+    autocomplete_fields = ['utilisateur', 'pays', 'forme_juridique', 'regime_fiscal', 'division_fiscale']
+
+
+@admin.register(UserTVANumber)
+class UserTVANumberAdmin(admin.ModelAdmin):
+    list_display = ('numero_tva', 'utilisateur', 'created_at')
+    search_fields = ('numero_tva', 'utilisateur__email')
