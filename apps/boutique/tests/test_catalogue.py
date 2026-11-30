@@ -89,3 +89,14 @@ class CodeDeveloppement(TestCase):
     def test_code_jamais_rendu_hors_debug(self):
         r = f.client().post("/api/comptes/code/", {"destination": "70 44 55 67", "but": "inscription"}, format="json")
         self.assertNotIn("code_dev", r.json())
+
+
+@override_settings(CORS_ALLOWED_ORIGINS=["http://boutique.test"])
+class EntetesCORS(TestCase):
+    def test_en_tetes_de_l_api_autorises(self):
+        r = f.client().options("/api/vendeur/sous-commandes/", HTTP_ORIGIN="http://boutique.test",
+                               HTTP_ACCESS_CONTROL_REQUEST_METHOD="GET",
+                               HTTP_ACCESS_CONTROL_REQUEST_HEADERS="authorization,x-vendeur,x-panier")
+        autorises = r.headers.get("access-control-allow-headers", "")
+        self.assertIn("x-vendeur", autorises)
+        self.assertIn("x-panier", autorises)

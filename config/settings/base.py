@@ -151,6 +151,11 @@ MEDIA_ROOT = env("DJANGO_MEDIA_ROOT") or BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# En-têtes propres à l'API : X-Vendeur (membre de plusieurs vendeurs), X-Panier (panier d'un visiteur)
+from corsheaders.defaults import default_headers  # noqa: E402
+
+CORS_ALLOW_HEADERS = (*default_headers, "x-vendeur", "x-panier")
+
 CORS_ALLOWED_ORIGINS = env_list(
     "CORS_ALLOWED_ORIGINS",
     "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3100,http://127.0.0.1:3100,"
