@@ -1,0 +1,20 @@
+; Zone DNS de rohstore.shop pour le déploiement RohStore (VPS 179.67.215.43)
+; À importer dans hPanel → Domaines → rohstore.shop → DNS → Importer.
+; TTL court (300 s) pendant la mise en place : à remonter à 3600 une fois tout stable.
+$ORIGIN rohstore.shop.
+$TTL 300
+
+; --- Sites web : boutique, API, back-office (tous servis par Caddy sur le VPS) ---
+@       IN  A      179.67.215.43
+api     IN  A      179.67.215.43
+admin   IN  A      179.67.215.43
+www     IN  CNAME  rohstore.shop.
+
+; --- Certificats HTTPS : seules ces autorités peuvent en délivrer pour le domaine (Caddy) ---
+@       IN  CAA    0 issue "letsencrypt.org"
+@       IN  CAA    0 issue "zerossl.com"
+
+; --- E-mail : volontairement absent de ce fichier ---
+; Les enregistrements e-mail (MX, SPF, DKIM, DMARC) sont ajoutés par Hostinger lui-même quand vous créez la
+; boîte d'envoi (hPanel → Emails → créer no-reply@rohstore.shop, ou « Installation rapide » → Hostinger Email) :
+; les valeurs DKIM sont propres à votre compte et ne peuvent pas être écrites à l'avance.

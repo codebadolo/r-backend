@@ -21,6 +21,11 @@
 	reverse_proxy boutique:8080
 }
 
+# www → domaine principal (certificat HTTPS délivré aussi pour www)
+www.{$DOMAINE_BOUTIQUE} {
+	redir https://{$DOMAINE_BOUTIQUE}{uri} permanent
+}
+
 # API Django + médias (photos produits, documents)
 {$DOMAINE_API} {
 	import securite
