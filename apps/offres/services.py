@@ -15,6 +15,7 @@ from django.db.models import F, Min
 from django.utils import timezone
 
 from apps.core import montants, parametres
+from apps.core.cache_catalogue import invalide_catalogue
 from apps.core.exceptions import RegleMetier
 
 from .models import HistoriquePrix, MouvementStock, Offre, Stock
@@ -29,6 +30,7 @@ def _stocks_ordonnes(offre, entrepot_prefere=None):
     return stocks
 
 
+@invalide_catalogue
 @transaction.atomic
 def reserver(offre, quantite, reference="", auteur=None, entrepot_prefere=None):
     """Réserve `quantite` sur les entrepôts ; renvoie l'allocation {stock_id: qte}. Lève si stock insuffisant."""
@@ -55,6 +57,7 @@ def reserver(offre, quantite, reference="", auteur=None, entrepot_prefere=None):
     return allocation
 
 
+@invalide_catalogue
 @transaction.atomic
 def liberer(allocation, reference="", auteur=None, motif=""):
     for stock_id, q in (allocation or {}).items():
@@ -66,6 +69,7 @@ def liberer(allocation, reference="", auteur=None, motif=""):
         maj_statut_disponibilite(s.offre)
 
 
+@invalide_catalogue
 @transaction.atomic
 def decrementer(allocation, reference="", auteur=None):
     """Acceptation par le vendeur : la réservation devient une sortie de stock."""
@@ -78,6 +82,7 @@ def decrementer(allocation, reference="", auteur=None):
         verifier_stock_bas(s)
 
 
+@invalide_catalogue
 @transaction.atomic
 def remettre_en_stock(allocation, reference="", auteur=None, motif="Annulation"):
     for stock_id, q in (allocation or {}).items():
@@ -88,6 +93,7 @@ def remettre_en_stock(allocation, reference="", auteur=None, motif="Annulation")
         maj_statut_disponibilite(s.offre)
 
 
+@invalide_catalogue
 @transaction.atomic
 def mouvement_manuel(stock, type_mvt, quantite, auteur, motif=""):
     """VST-03 : entrée, perte, casse, correction d'inventaire (quantité signée pour la correction)."""
@@ -110,6 +116,7 @@ def mouvement_manuel(stock, type_mvt, quantite, auteur, motif=""):
     return stock
 
 
+@invalide_catalogue
 @transaction.atomic
 def transferer(stock_source, entrepot_cible, quantite, auteur, motif=""):
     src = Stock.objects.select_for_update().get(pk=stock_source.pk)
@@ -124,6 +131,7 @@ def transferer(stock_source, entrepot_cible, quantite, auteur, motif=""):
     MouvementStock.objects.create(stock=dst, type=MouvementStock.Type.TRANSFERT_ENTREE, quantite=quantite, motif=motif, auteur=auteur)
 
 
+@invalide_catalogue
 def maj_statut_disponibilite(offre):
     """VST-05 : à zéro de disponible, l'offre passe en « Rupture » (sauf vente sur commande)."""
     offre.refresh_from_db(fields=["statut", "vente_sur_commande"])

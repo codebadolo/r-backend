@@ -69,3 +69,19 @@ class TunnelBoutique(TestCase):
     def test_simulation_fermee_par_defaut(self):
         r = self.c.post("/api/paiements/simulation/", {"paiement": "x", "statut": "reussi"}, format="json")
         self.assertEqual(r.status_code, 404)
+
+
+class PanierConcurrent(TestCase):
+    def test_creation_simultanee_du_panier(self):
+        """Le panier existe déjà (créé par une requête concurrente) : obtenir() le reprend au lieu d'échouer."""
+        from unittest import mock
+
+        from apps.paniers import services
+        from apps.paniers.models import Panier
+
+        u = f.utilisateur("Concurrent")
+        existant = Panier.objects.create(utilisateur=u)
+        requete = mock.Mock(user=u)
+        # Simule la course : la lecture initiale ne voit pas encore le panier de l'autre requête
+        with mock.patch.object(Panier.objects, "filter", return_value=Panier.objects.none()):
+            self.assertEqual(services.obtenir(requete).pk, existant.pk)

@@ -4,9 +4,9 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .adaptateur import construire_catalogue
+from apps.core.cache_catalogue import CLE_CATALOGUE as CLE_CACHE
 
-CLE_CACHE = "boutique:catalogue"
+from .adaptateur import construire_catalogue
 
 
 class CatalogueBoutiqueView(APIView):

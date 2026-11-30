@@ -100,3 +100,28 @@ class EntetesCORS(TestCase):
         autorises = r.headers.get("access-control-allow-headers", "")
         self.assertIn("x-vendeur", autorises)
         self.assertIn("x-panier", autorises)
+
+
+class InvalidationCache(TestCase):
+    def test_changement_de_prix_visible_immediatement(self):
+        cache.clear()
+        v = f.vendeur("Kaya Énergie")
+        o = f.offre(v, f.produit(), 50000)
+        lire = lambda: next(x for x in f.client().get("/api/boutique/catalogue/").json()["produits"] if x["id"] == o.produit_id)
+        self.assertEqual(lire()["offres"][0]["prixHT"], 50000)
+        o.prix_ht = 45000
+        o.save()
+        self.assertEqual(lire()["offres"][0]["prixHT"], 45000)
+
+    def test_inventaire_visible_immediatement(self):
+        from apps.offres import services
+        from apps.offres.models import MouvementStock
+
+        cache.clear()
+        v = f.vendeur("Sahel Stock")
+        o = f.offre(v, f.produit(), 30000, stock=7)
+        lire = lambda: next(x for x in f.client().get("/api/boutique/catalogue/").json()["produits"] if x["id"] == o.produit_id)
+        self.assertEqual(lire()["offres"][0]["stock"], 7)
+        with self.captureOnCommitCallbacks(execute=True):
+            services.mouvement_manuel(o.stocks.first(), MouvementStock.Type.CORRECTION, -2, v.gerant, "Inventaire")
+        self.assertEqual(lire()["offres"][0]["stock"], 5)

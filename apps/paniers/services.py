@@ -1,4 +1,4 @@
-from django.db import transaction
+from django.db import IntegrityError, transaction
 
 from apps.core import montants, parametres
 from apps.core.exceptions import RegleMetier
@@ -12,7 +12,12 @@ def obtenir(request, creer=True):
     if user:
         panier = Panier.objects.filter(utilisateur=user).first()
         if panier is None and creer:
-            panier = Panier.objects.create(utilisateur=user)
+            # Deux requêtes simultanées du même compte : la seconde reprend le panier créé par la première
+            try:
+                with transaction.atomic():
+                    panier = Panier.objects.create(utilisateur=user)
+            except IntegrityError:
+                panier = Panier.objects.get(utilisateur=user)
         return panier
     cle = request.headers.get("X-Panier") or request.query_params.get("panier")
     panier = Panier.objects.filter(cle=cle, utilisateur__isnull=True).first() if cle else None
