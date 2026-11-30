@@ -29,6 +29,13 @@ Toutes ces valeurs vont dans `.env.prod` (modèle : `.env.prod.example`, valeurs
 Tant qu'un fournisseur n'est pas configuré, `python manage.py check --deploy` l'affiche (avertissements
 `rohstore.W001` à `W009`) : SMS et e-mails sont alors seulement écrits dans les journaux, les paiements simulés.
 
+### Serveur de recette
+
+Pour une recette avant le choix de la passerelle : `BOUTIQUE_PARCOURS_SIMULES=true` et
+`ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE=true` affichent, sur la page de paiement, les boutons « Paiement
+accepté / refusé / annulé » (réponse simulée de l'opérateur, enregistrée comme un vrai webhook). **Jamais en
+production** : `check --deploy` le signale (`rohstore.W010`).
+
 ## 2. Préparer le serveur
 
 ```sh

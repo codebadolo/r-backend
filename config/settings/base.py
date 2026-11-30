@@ -175,6 +175,8 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "RohStore <no-reply@rohstore.bf>"
 # Passerelle de paiement (question ouverte n°3 du CDC) : simulation par défaut
 ROHSTORE_PASSERELLE_PAIEMENT = env("ROHSTORE_PASSERELLE_PAIEMENT", "apps.paiements.passerelles.Simulation")
 ROHSTORE_PASSERELLE_SECRET = env("ROHSTORE_PASSERELLE_SECRET", "")
+# Développement / recette : l'acheteur peut simuler la réponse de l'opérateur (passerelle Simulation uniquement)
+ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE = env_bool("ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE", False)
 
 # Cache partagé entre les workers (limites anti-abus, cache du catalogue boutique) : Redis si REDIS_URL est défini
 REDIS_URL = env("REDIS_URL", "")

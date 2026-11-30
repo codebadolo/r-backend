@@ -1,0 +1,71 @@
+"""Tunnel de commande de la boutique : panier de l'appareil → préparation → commande → paiement (simulé)."""
+from django.test import TestCase, override_settings
+
+from apps.commandes.models import Commande
+from apps.core.tests import fabrique as f
+
+
+class TunnelBoutique(TestCase):
+    def setUp(self):
+        self.v = f.vendeur("Faso Digital", frais=1500, delai_livraison=1)
+        self.p = f.produit()
+        self.o = f.offre(self.v, self.p, 100000, stock=5)
+        self.acheteur = f.utilisateur("Awa")
+        self.adresse = f.adresse(self.acheteur)
+        self.c = f.client(self.acheteur)
+
+    def remplir(self, quantite=2):
+        return self.c.put("/api/panier/lignes/", {"lignes": [{"offre": self.o.pk, "quantite": quantite}]}, format="json")
+
+    def test_remplacement_du_panier(self):
+        self.remplir(1)
+        r = self.remplir(2)  # remplace, n'ajoute pas
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual(r.json()["groupes"][0]["lignes"][0]["quantite"], 2)
+
+    def test_remplacement_tout_ou_rien(self):
+        self.remplir(1)
+        r = self.c.put("/api/panier/lignes/", {"lignes": [{"offre": self.o.pk, "quantite": 99}]}, format="json")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("Quantité maximale", str(r.json()))
+        contenu = self.c.get("/api/panier/").json()
+        self.assertEqual(contenu["groupes"][0]["lignes"][0]["quantite"], 1)  # ancien panier conservé
+
+    def test_preparation_avec_modes_de_livraison(self):
+        self.remplir(2)
+        r = self.c.post("/api/panier/preparer/", {"adresse_livraison": self.adresse.pk}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        d = r.json()
+        self.assertTrue(d["commandable"])
+        g = d["groupes"][0]
+        self.assertEqual(g["vendeur"]["slug"], self.v.slug)
+        self.assertEqual(g["articles_ttc"], 236000)
+        self.assertEqual(g["options_livraison"][0]["cout_ttc"], 1500)
+
+    def test_adresse_d_un_autre_refusee(self):
+        autre = f.adresse(f.utilisateur("Issa"))
+        self.remplir()
+        r = self.c.post("/api/panier/preparer/", {"adresse_livraison": autre.pk}, format="json")
+        self.assertEqual(r.status_code, 404)
+
+    @override_settings(ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE=True)
+    def test_commande_puis_paiement_simule(self):
+        self.remplir(2)
+        mode = self.c.post("/api/panier/preparer/", {"adresse_livraison": self.adresse.pk},
+                           format="json").json()["groupes"][0]["options_livraison"][0]["mode_id"]
+        r = self.c.post("/api/panier/commander/", {
+            "adresse_livraison": self.adresse.pk, "modes": {str(self.v.pk): mode},
+            "moyen_paiement": "mobile_money", "accepte_cgv": True}, format="json")
+        self.assertEqual(r.status_code, 201, r.content)
+        numero = r.json()["numero"]
+        self.assertEqual(r.json()["total_ttc"], 236000 + 1500)
+        r = self.c.post(f"/api/commandes/{numero}/payer/", {"moyen": "mobile_money", "operateur": "orange",
+                                                             "numero": "70 11 22 33"}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        r = self.c.post("/api/paiements/simulation/", {"paiement": r.json()["paiement"], "statut": "reussi"}, format="json")
+        self.assertEqual(r.json()["statut"], "reussi")
+        self.assertEqual(Commande.objects.get(numero=numero).statut_paiement, "payee")
+
+    def test_simulation_fermee_par_defaut(self):
+        r = self.c.post("/api/paiements/simulation/", {"paiement": "x", "statut": "reussi"}, format="json")
+        self.assertEqual(r.status_code, 404)

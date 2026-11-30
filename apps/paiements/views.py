@@ -32,6 +32,33 @@ class WebhookPasserelleView(APIView):
         return Response({"statut": p.statut})
 
 
+class SimulationPaiementView(APIView):
+    """
+    Développement / recette uniquement : l'acheteur simule la réponse de l'opérateur pour SON paiement en attente
+    ({paiement: référence, statut: reussi|echoue|annule}). Passe par services.confirmer, exactement comme le
+    webhook signé. Refusé (404) dès qu'une vraie passerelle est configurée ou que le réglage est désactivé.
+    """
+
+    def post(self, request):
+        from django.conf import settings
+        from django.http import Http404
+
+        from .passerelles import Simulation
+
+        if not getattr(settings, "ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE", False) or not isinstance(passerelle(), Simulation):
+            raise Http404
+        p = get_object_or_404(Paiement, reference_interne=request.data.get("paiement"), commande__acheteur=request.user)
+        if p.statut != Paiement.Statut.EN_ATTENTE:
+            raise ValidationError({"detail": "Ce paiement n'est plus en attente."})
+        statut = request.data.get("statut")
+        if statut not in ("reussi", "echoue", "annule"):
+            raise ValidationError({"statut": "reussi, echoue ou annule."})
+        motif = {"echoue": "Paiement refusé (simulation)", "annule": "Paiement annulé (simulation)"}.get(statut, "")
+        p = services.confirmer(str(p.reference_interne), f"SIM-TX-{p.reference_interne}", p.montant,
+                               succes=statut == "reussi", motif=motif, donnees={"simulation": True})
+        return Response({"statut": p.statut, "motif": p.motif_echec})
+
+
 class MesPaiementsViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
     """PAI-06/09 : état et reçu de paiement."""
 

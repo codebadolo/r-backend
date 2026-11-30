@@ -40,6 +40,10 @@ def services_reels(app_configs, **kwargs):
     if settings.DJANGO_ADMIN_URL == "admin/":
         alertes.append(Warning("L'admin Django est à l'adresse par défaut /admin/.",
                                hint="Choisir une adresse moins prévisible avec DJANGO_ADMIN_URL.", id="rohstore.W008"))
+    if getattr(settings, "ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE", False):
+        alertes.append(Warning("Les acheteurs peuvent confirmer eux-mêmes un paiement simulé.",
+                               hint="ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE=false (serveur de recette uniquement).",
+                               id="rohstore.W010"))
     if not settings.ROHSTORE_2FA_PERSONNEL:
         alertes.append(Warning("La double authentification du personnel est désactivée.", id="rohstore.W009"))
     return alertes

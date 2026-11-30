@@ -19,3 +19,6 @@ REST_FRAMEWORK = {  # noqa: F405
     **REST_FRAMEWORK,  # noqa: F405
     "DEFAULT_THROTTLE_RATES": {**REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"], "otp": "100/hour", "connexion": "200/hour"},  # noqa: F405
 }
+
+# Paiements simulés confirmables depuis la boutique (boutons « simuler la réponse de l'opérateur »)
+ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE = True
