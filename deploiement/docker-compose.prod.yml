@@ -1,0 +1,157 @@
+# RohStore — déploiement de production (un serveur, Docker Compose).
+#
+# Arborescence attendue sur le serveur (les trois dépôts côte à côte) :
+#   rohstore/
+#     r-backend/        ← ce dépôt (ce fichier : r-backend/deploiement/)
+#     r-admin/
+#     Projet-RohStore/
+#
+# Lancement (depuis r-backend/deploiement/) :
+#   cp .env.prod.example .env.prod   # puis compléter les valeurs
+#   docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
+# Voir DEPLOIEMENT.md.
+
+name: rohstore
+
+x-backend: &backend
+  build:
+    context: ..
+    dockerfile: Dockerfile
+  image: rohstore/api:${VERSION:-latest}
+  env_file: .env.prod
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.prod
+    DB_ENGINE: django.db.backends.postgresql
+    DB_HOST: postgres
+    DB_PORT: "5432"
+    DB_NAME: ${POSTGRES_DB}
+    DB_USER: ${POSTGRES_USER}
+    DB_PASSWORD: ${POSTGRES_PASSWORD}
+    REDIS_URL: redis://redis:6379/0
+    DJANGO_ALLOWED_HOSTS: ${DOMAINE_API}
+    CORS_ALLOWED_ORIGINS: https://${DOMAINE_BOUTIQUE},https://${DOMAINE_ADMIN}
+    CSRF_TRUSTED_ORIGINS: https://${DOMAINE_API},https://${DOMAINE_ADMIN}
+  volumes:
+    - medias:/donnees/media
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # Une fois par déploiement : migrations + premier administrateur (jamais de données de démonstration)
+  migration:
+    <<: *backend
+    command: ["python", "manage.py", "initialiser_production"]
+    restart: "no"
+
+  api:
+    <<: *backend
+    depends_on:
+      migration:
+        condition: service_completed_successfully
+
+  # Échéances des commandes (expirations, relances, clôtures) toutes les 5 minutes
+  taches:
+    <<: *backend
+    command: ["sh", "-c", "while true; do python manage.py traiter_echeances || echo 'traiter_echeances en échec'; sleep 300; done"]
+    healthcheck:
+      disable: true
+    depends_on:
+      migration:
+        condition: service_completed_successfully
+
+  # Sauvegarde quotidienne : base (pg_dump) + médias, conservation SAUVEGARDE_JOURS jours
+  sauvegarde:
+    image: postgres:17-alpine
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      SAUVEGARDE_JOURS: ${SAUVEGARDE_JOURS:-14}
+      SAUVEGARDE_HEURE: ${SAUVEGARDE_HEURE:-02}
+    volumes:
+      - ./sauvegarde.sh:/sauvegarde.sh:ro
+      - ${DOSSIER_SAUVEGARDES:-./sauvegardes}:/sauvegardes
+      - medias:/donnees/media:ro
+    entrypoint: ["sh", "/sauvegarde.sh", "boucle"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  boutique:
+    build:
+      context: ../../Projet-RohStore
+      args:
+        VITE_API_URL: https://${DOMAINE_API}/api
+        VITE_BACK_OFFICE_URL: https://${DOMAINE_ADMIN}
+        VITE_PARCOURS_SIMULES: ${BOUTIQUE_PARCOURS_SIMULES:-false}
+    image: rohstore/boutique:${VERSION:-latest}
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: ../../r-admin
+      args:
+        REACT_APP_API_URL: https://${DOMAINE_API}/api
+    image: rohstore/admin:${VERSION:-latest}
+    restart: unless-stopped
+
+  # Proxy HTTPS : certificats Let's Encrypt automatiques pour les trois domaines
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAINE_BOUTIQUE: ${DOMAINE_BOUTIQUE}
+      DOMAINE_API: ${DOMAINE_API}
+      DOMAINE_ADMIN: ${DOMAINE_ADMIN}
+      EMAIL_LETSENCRYPT: ${EMAIL_LETSENCRYPT}
+    command: ["sh", "-c", "[ -n \"$$EMAIL_LETSENCRYPT\" ] && export CADDY_LIGNE_EMAIL=\"email $$EMAIL_LETSENCRYPT\"; exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - medias:/srv/media:ro
+      - caddy_donnees:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+      - boutique
+      - admin
+    restart: unless-stopped
+
+volumes:
+  postgres:
+  medias:
+  caddy_donnees:
+  caddy_config:

@@ -1,0 +1,46 @@
+# Proxy HTTPS RohStore. Les domaines viennent de .env.prod (DOMAINE_BOUTIQUE, DOMAINE_API, DOMAINE_ADMIN).
+# Options globales : « email … » (contact Let's Encrypt) ajouté seulement si EMAIL_LETSENCRYPT est renseigné
+{
+	{$CADDY_LIGNE_EMAIL}
+}
+
+(securite) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	encode zstd gzip
+}
+
+# Boutique (acheteurs, vendeurs)
+{$DOMAINE_BOUTIQUE} {
+	import securite
+	header X-Frame-Options "SAMEORIGIN"
+	reverse_proxy boutique:8080
+}
+
+# API Django + médias (photos produits, documents)
+{$DOMAINE_API} {
+	import securite
+	handle_path /media/* {
+		root * /srv/media
+		file_server
+		header Cache-Control "public, max-age=604800"
+	}
+	handle {
+		request_body {
+			max_size 12MB
+		}
+		reverse_proxy api:8000
+	}
+}
+
+# Back-office (personnel RohStore)
+{$DOMAINE_ADMIN} {
+	import securite
+	header X-Frame-Options "DENY"
+	header X-Robots-Tag "noindex, nofollow"
+	reverse_proxy admin:8080
+}

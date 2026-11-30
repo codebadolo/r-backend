@@ -1,0 +1,49 @@
+name: CI backend
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: rohstore
+          POSTGRES_USER: rohstore
+          POSTGRES_PASSWORD: rohstore
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rohstore" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      DB_ENGINE: django.db.backends.postgresql
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_NAME: rohstore
+      DB_USER: rohstore
+      DB_PASSWORD: rohstore
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py test apps --noinput
+
+  image:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construction de l'image de production
+        run: docker build -t rohstore/api:ci .
+      - name: Les réglages de production refusent une configuration incomplète
+        run: |
+          if docker run --rm rohstore/api:ci python manage.py check 2>/dev/null; then
+            echo "Les réglages de production auraient dû refuser l'absence de DJANGO_SECRET_KEY"; exit 1
+          fi

@@ -2,11 +2,12 @@ Django>=5.2,<5.3
 djangorestframework>=3.15
 django-filter>=24.2
 drf-yasg>=1.21
-django-extensions>=3.2
 django-cors-headers>=4.4
 django-unfold>=0.38
-dj-rest-auth>=6.0
-django-allauth>=0.63
 Pillow>=10.4
-pydot>=3.0
 gunicorn>=22.0
+# Production
+psycopg[binary]>=3.2
+redis>=5.0
+whitenoise>=6.7
+sentry-sdk>=2.0
