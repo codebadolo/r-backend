@@ -59,6 +59,10 @@ class InitialisationProduction(TestCase):
         with mock.patch.dict(os.environ, env):
             call_command("initialiser_production", verbosity=0)
             call_command("initialiser_production", verbosity=0)
+        from apps.catalogue.models import Caracteristique, Categorie
+
+        self.assertGreater(Categorie.objects.count(), 0)  # référentiel du catalogue chargé
+        self.assertGreater(Caracteristique.objects.count(), 0)
         admins = get_user_model().objects.filter(is_superuser=True)
         self.assertEqual([a.email for a in admins], ["direction@rohstore.bf"])
         self.assertTrue(admins[0].groups.filter(name="admin").exists())
@@ -73,3 +77,15 @@ class ControlesDeploiement(TestCase):
     def test_services_simules_signales(self):
         ids = {m.id for m in run_checks(include_deployment_checks=True)}
         self.assertTrue({"rohstore.W001", "rohstore.W003", "rohstore.W005"} <= ids)
+
+
+class CodesRecette(TestCase):
+    @override_settings(DEBUG=False, ROHSTORE_CODES_RECETTE=True)
+    def test_code_rendu_en_recette(self):
+        r = f.client().post("/api/comptes/code/", {"destination": "70 55 66 77", "but": "inscription"}, format="json")
+        self.assertEqual(len(r.json()["code_dev"]), 6)
+
+    @override_settings(DEBUG=False, ROHSTORE_CODES_RECETTE=False)
+    def test_jamais_en_production(self):
+        r = f.client().post("/api/comptes/code/", {"destination": "70 55 66 78", "but": "inscription"}, format="json")
+        self.assertNotIn("code_dev", r.json())

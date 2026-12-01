@@ -4,6 +4,8 @@ Initialisation d'une base de production, sans aucune donnée de démonstration.
     python manage.py initialiser_production
 
 - applique les migrations (référentiels du Burkina, rôles du personnel, paramètres par défaut) ;
+- charge la structure du catalogue (types de produits, caractéristiques, catégories, marques) depuis
+  deploiement/donnees/referentiel-catalogue.json si la base n'a encore aucune catégorie ;
 - crée le premier administrateur à partir de ROHSTORE_ADMIN_EMAIL / ROHSTORE_ADMIN_MOT_DE_PASSE
   (+ ROHSTORE_ADMIN_PRENOM, ROHSTORE_ADMIN_NOM, ROHSTORE_ADMIN_TELEPHONE facultatifs), s'il n'existe pas.
 
@@ -11,6 +13,7 @@ Idempotente : peut être relancée à chaque déploiement. Ne lance jamais seed_
 """
 import os
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.contrib.auth.password_validation import validate_password
@@ -24,6 +27,12 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         call_command("migrate", interactive=False, verbosity=1)
+        from apps.catalogue.models import Categorie
+
+        referentiel = settings.BASE_DIR / "deploiement" / "donnees" / "referentiel-catalogue.json"
+        if not Categorie.objects.exists() and referentiel.exists():
+            call_command("loaddata", str(referentiel), verbosity=0)
+            self.stdout.write(f"Référentiel du catalogue chargé : {Categorie.objects.count()} catégories.")
         Utilisateur = get_user_model()
 
         email = (os.environ.get("ROHSTORE_ADMIN_EMAIL") or "").strip().lower()

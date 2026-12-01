@@ -195,6 +195,10 @@ CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS", "")
 ROHSTORE_DOCS_PUBLIQUES = env_bool("ROHSTORE_DOCS_PUBLIQUES", True)
 DJANGO_ADMIN_URL = env("DJANGO_ADMIN_URL", "admin/").strip("/") + "/"
 
+# RECETTE uniquement (aucun fournisseur SMS / e-mail encore branché) : les codes à usage unique sont rendus
+# dans la réponse et affichés à l'écran. Ne jamais activer sur un site ouvert au public (check --deploy : W011).
+ROHSTORE_CODES_RECETTE = env_bool("ROHSTORE_CODES_RECETTE", False)
+
 # SEC : double authentification du personnel opérateur (code à usage unique après le mot de passe)
 ROHSTORE_2FA_PERSONNEL = env_bool("ROHSTORE_2FA_PERSONNEL", False)
 

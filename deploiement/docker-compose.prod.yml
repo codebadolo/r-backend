@@ -18,7 +18,7 @@ x-backend: &backend
     context: ..
     dockerfile: Dockerfile
   image: rohstore/api:${VERSION:-latest}
-  env_file: .env.prod
+  env_file: ${FICHIER_ENV:-.env.prod}
   environment:
     DJANGO_SETTINGS_MODULE: config.settings.prod
     DB_ENGINE: django.db.backends.postgresql
@@ -31,6 +31,9 @@ x-backend: &backend
     DJANGO_ALLOWED_HOSTS: ${DOMAINE_API}
     CORS_ALLOWED_ORIGINS: https://${DOMAINE_BOUTIQUE},https://${DOMAINE_ADMIN}
     CSRF_TRUSTED_ORIGINS: https://${DOMAINE_API},https://${DOMAINE_ADMIN}
+    # Recette (fournisseurs SMS / e-mail / paiement pas encore branchés) : un seul interrupteur RECETTE
+    ROHSTORE_CODES_RECETTE: ${RECETTE:-false}
+    ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE: ${RECETTE:-false}
   volumes:
     - medias:/donnees/media
   depends_on:
@@ -115,6 +118,7 @@ services:
         VITE_API_URL: https://${DOMAINE_API}/api
         VITE_BACK_OFFICE_URL: https://${DOMAINE_ADMIN}
         VITE_PARCOURS_SIMULES: ${BOUTIQUE_PARCOURS_SIMULES:-false}
+        VITE_RECETTE: ${RECETTE:-false}
     image: rohstore/boutique:${VERSION:-latest}
     restart: unless-stopped
 

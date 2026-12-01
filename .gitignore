@@ -9,3 +9,4 @@ staticfiles/
 media/
 .DS_Store
 deploiement/sauvegardes/
+.env.repetition

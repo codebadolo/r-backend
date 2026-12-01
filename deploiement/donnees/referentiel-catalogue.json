@@ -1,0 +1,3380 @@
+[
+ {
+  "model": "catalogue.typeproduit",
+  "pk": 1,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:20.070Z",
+   "modifie_le": "2026-11-08T18:04:20.070Z",
+   "nom": "Switch",
+   "modele_titre": ""
+  }
+ },
+ {
+  "model": "catalogue.typeproduit",
+  "pk": 2,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:20.082Z",
+   "modifie_le": "2026-11-08T18:04:20.082Z",
+   "nom": "Ordinateur portable",
+   "modele_titre": ""
+  }
+ },
+ {
+  "model": "catalogue.typeproduit",
+  "pk": 3,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:20.088Z",
+   "modifie_le": "2026-11-08T18:04:20.088Z",
+   "nom": "Onduleur",
+   "modele_titre": ""
+  }
+ },
+ {
+  "model": "catalogue.typeproduit",
+  "pk": 4,
+  "fields": {
+   "cree_le": "2026-11-22T19:50:48.927Z",
+   "modifie_le": "2026-11-22T19:50:48.927Z",
+   "nom": "Point d'accès Wi-Fi",
+   "modele_titre": ""
+  }
+ },
+ {
+  "model": "catalogue.typeproduit",
+  "pk": 5,
+  "fields": {
+   "cree_le": "2026-11-22T19:50:48.955Z",
+   "modifie_le": "2026-11-22T19:50:48.955Z",
+   "nom": "Routeur / passerelle",
+   "modele_titre": ""
+  }
+ },
+ {
+  "model": "catalogue.typeproduit",
+  "pk": 6,
+  "fields": {
+   "cree_le": "2026-11-22T19:50:48.965Z",
+   "modifie_le": "2026-11-22T19:50:48.965Z",
+   "nom": "Batterie d'onduleur",
+   "modele_titre": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 1,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Ports Ethernet RJ-45",
+   "code": "ports",
+   "groupe": "Connectivité",
+   "format": "nombre",
+   "unite": "",
+   "obligatoire": true,
+   "filtrable": true,
+   "type_filtre": "curseur",
+   "sur_carte": true,
+   "ordre": 2,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 2,
+  "fields": {
+   "type_produit": 1,
+   "nom": "PoE (alimentation par Ethernet)",
+   "code": "poe",
+   "groupe": "PoE",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": true,
+   "filtrable": true,
+   "type_filtre": "oui_non",
+   "sur_carte": true,
+   "ordre": 6,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 3,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Niveau de commutation",
+   "code": "niveau",
+   "groupe": "Caractéristiques de gestion",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": true,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 1,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 4,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Modèle de processeur",
+   "code": "processeur",
+   "groupe": "Processeur",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": true,
+   "ordre": 7,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 5,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Mémoire vive (RAM)",
+   "code": "memoire",
+   "groupe": "Mémoire",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": true,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 12,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 6,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Taille de l'écran",
+   "code": "ecran",
+   "groupe": "Écran",
+   "format": "nombre",
+   "unite": "pouces",
+   "obligatoire": true,
+   "filtrable": true,
+   "type_filtre": "curseur",
+   "sur_carte": true,
+   "ordre": 0,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 7,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Puissance apparente",
+   "code": "puissance",
+   "groupe": "Caractéristiques",
+   "format": "nombre",
+   "unite": "VA",
+   "obligatoire": true,
+   "filtrable": true,
+   "type_filtre": "curseur",
+   "sur_carte": true,
+   "ordre": 0,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 8,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Topologie",
+   "code": "technologie",
+   "groupe": "Caractéristiques",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": true,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 2,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 9,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Type de gestion",
+   "code": "type_gestion",
+   "groupe": "Caractéristiques de gestion",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 0,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 10,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Type de ports RJ-45",
+   "code": "type_ports",
+   "groupe": "Connectivité",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": false,
+   "ordre": 3,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 11,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Emplacements SFP / SFP+",
+   "code": "ports_sfp",
+   "groupe": "Connectivité",
+   "format": "nombre",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 4,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 12,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Type de ports uplink",
+   "code": "type_uplink",
+   "groupe": "Connectivité",
+   "format": "liste_multiple",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": false,
+   "ordre": 5,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 13,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Ports PoE",
+   "code": "ports_poe",
+   "groupe": "PoE",
+   "format": "nombre",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 7,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 14,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Normes PoE",
+   "code": "normes_poe",
+   "groupe": "PoE",
+   "format": "liste_multiple",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 8,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 15,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Budget PoE total",
+   "code": "budget_poe",
+   "groupe": "PoE",
+   "format": "nombre",
+   "unite": "W",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "curseur",
+   "sur_carte": true,
+   "ordre": 9,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 16,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Capacité de commutation",
+   "code": "capacite",
+   "groupe": "Transmission des données",
+   "format": "nombre",
+   "unite": "Gbit/s",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 10,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 17,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Taux de transfert",
+   "code": "debit_paquets",
+   "groupe": "Transmission des données",
+   "format": "nombre",
+   "unite": "Mpps",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 11,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 18,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Table d'adresses MAC",
+   "code": "table_mac",
+   "groupe": "Transmission des données",
+   "format": "nombre",
+   "unite": "adresses",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 12,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 19,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Trames étendues (Jumbo Frames)",
+   "code": "jumbo",
+   "groupe": "Transmission des données",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 13,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 20,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Support VLAN (802.1Q)",
+   "code": "vlan",
+   "groupe": "Réseau",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 14,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 21,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Qualité de service (QoS)",
+   "code": "qos",
+   "groupe": "Réseau",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 15,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 22,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Spanning Tree (STP/RSTP)",
+   "code": "stp",
+   "groupe": "Réseau",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 16,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 23,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Agrégation de liens (LACP)",
+   "code": "lacp",
+   "groupe": "Réseau",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 17,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 24,
+  "fields": {
+   "type_produit": 1,
+   "nom": "IGMP Snooping",
+   "code": "igmp",
+   "groupe": "Réseau",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 18,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 25,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Mise en miroir des ports",
+   "code": "mirroring",
+   "groupe": "Réseau",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 19,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 26,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Routage statique",
+   "code": "routage_statique",
+   "groupe": "Réseau",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 20,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 27,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Format",
+   "code": "format",
+   "groupe": "Design",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 21,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 28,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Refroidissement",
+   "code": "refroidissement",
+   "groupe": "Design",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": false,
+   "ordre": 22,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 29,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Empilable",
+   "code": "empilable",
+   "groupe": "Design",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 23,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 30,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Couleur",
+   "code": "couleur",
+   "groupe": "Design",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 24,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 31,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Alimentation",
+   "code": "alimentation",
+   "groupe": "Puissance",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 25,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 32,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Consommation maximale",
+   "code": "conso_max",
+   "groupe": "Puissance",
+   "format": "nombre",
+   "unite": "W",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 26,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 33,
+  "fields": {
+   "type_produit": 1,
+   "nom": "Température de fonctionnement",
+   "code": "temp_fonctionnement",
+   "groupe": "Conditions environnementales",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 27,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 34,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Résolution",
+   "code": "resolution",
+   "groupe": "Écran",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 1,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 35,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Type de dalle",
+   "code": "dalle",
+   "groupe": "Écran",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 2,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 36,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Écran tactile",
+   "code": "tactile",
+   "groupe": "Écran",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "oui_non",
+   "sur_carte": false,
+   "ordre": 3,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 37,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Écran antireflet",
+   "code": "antireflet",
+   "groupe": "Écran",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 4,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 38,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Luminosité",
+   "code": "luminosite",
+   "groupe": "Écran",
+   "format": "nombre",
+   "unite": "cd/m²",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 5,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 39,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Famille de processeur",
+   "code": "famille_processeur",
+   "groupe": "Processeur",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 6,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 40,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Nombre de cœurs",
+   "code": "coeurs",
+   "groupe": "Processeur",
+   "format": "nombre",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 8,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 41,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Fréquence turbo maximale",
+   "code": "frequence_turbo",
+   "groupe": "Processeur",
+   "format": "nombre",
+   "unite": "GHz",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 9,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 42,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Mémoire cache",
+   "code": "cache",
+   "groupe": "Processeur",
+   "format": "nombre",
+   "unite": "Mo",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 10,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 43,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Unité de traitement neuronal (NPU)",
+   "code": "npu",
+   "groupe": "Processeur",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 11,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 44,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Type de mémoire",
+   "code": "type_memoire",
+   "groupe": "Mémoire",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 13,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 45,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Mémoire maximale",
+   "code": "memoire_max",
+   "groupe": "Mémoire",
+   "format": "nombre",
+   "unite": "Go",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 14,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 46,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Stockage",
+   "code": "stockage",
+   "groupe": "Stockage",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 15,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 47,
+  "fields": {
+   "type_produit": 2,
+   "nom": "SSD NVMe (PCI Express)",
+   "code": "nvme",
+   "groupe": "Stockage",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 16,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 48,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Carte graphique",
+   "code": "graphique",
+   "groupe": "Graphique",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 17,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 49,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Système d'exploitation",
+   "code": "systeme",
+   "groupe": "Système",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 18,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 50,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Wi-Fi",
+   "code": "wifi",
+   "groupe": "Réseau",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": false,
+   "ordre": 19,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 51,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Bluetooth",
+   "code": "bluetooth",
+   "groupe": "Réseau",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 20,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 52,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Port Ethernet RJ-45",
+   "code": "rj45",
+   "groupe": "Réseau",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 21,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 53,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Connexion mobile 4G / 5G",
+   "code": "mobile_4g",
+   "groupe": "Réseau",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "oui_non",
+   "sur_carte": false,
+   "ordre": 22,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 54,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Ports USB-C",
+   "code": "usb_c",
+   "groupe": "Connectivité",
+   "format": "nombre",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 23,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 55,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Ports Thunderbolt 4",
+   "code": "thunderbolt",
+   "groupe": "Connectivité",
+   "format": "nombre",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 24,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 56,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Ports USB-A",
+   "code": "usb_a",
+   "groupe": "Connectivité",
+   "format": "nombre",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 25,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 57,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Sortie HDMI",
+   "code": "hdmi",
+   "groupe": "Connectivité",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 26,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 58,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Disposition du clavier",
+   "code": "clavier",
+   "groupe": "Clavier",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": false,
+   "ordre": 27,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 59,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Clavier rétroéclairé",
+   "code": "retroeclaire",
+   "groupe": "Clavier",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 28,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 60,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Pavé numérique",
+   "code": "pave_numerique",
+   "groupe": "Clavier",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 29,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 61,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Webcam",
+   "code": "webcam",
+   "groupe": "Caméra",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 30,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 62,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Lecteur d'empreintes digitales",
+   "code": "empreinte",
+   "groupe": "Sécurité",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 31,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 63,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Caméra infrarouge (Windows Hello)",
+   "code": "camera_ir",
+   "groupe": "Sécurité",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 32,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 64,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Capacité de la batterie",
+   "code": "batterie",
+   "groupe": "Batterie",
+   "format": "nombre",
+   "unite": "Wh",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 33,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 65,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Charge rapide",
+   "code": "charge_rapide",
+   "groupe": "Batterie",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 34,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 66,
+  "fields": {
+   "type_produit": 2,
+   "nom": "Adaptateur secteur",
+   "code": "adaptateur",
+   "groupe": "Puissance",
+   "format": "nombre",
+   "unite": "W",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 35,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 67,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Puissance active",
+   "code": "puissance_w",
+   "groupe": "Caractéristiques",
+   "format": "nombre",
+   "unite": "W",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "curseur",
+   "sur_carte": true,
+   "ordre": 1,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 68,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Forme d'onde",
+   "code": "forme_onde",
+   "groupe": "Caractéristiques",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": false,
+   "ordre": 3,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 69,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Régulation automatique de tension (AVR)",
+   "code": "avr",
+   "groupe": "Caractéristiques",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 4,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 70,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Temps de transfert",
+   "code": "temps_transfert",
+   "groupe": "Caractéristiques",
+   "format": "nombre",
+   "unite": "ms",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 5,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 71,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Plage de tension d'entrée",
+   "code": "tension_entree",
+   "groupe": "Caractéristiques",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 6,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 72,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Tension de sortie",
+   "code": "tension_sortie",
+   "groupe": "Caractéristiques",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 7,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 73,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Prises de sortie",
+   "code": "prises",
+   "groupe": "Connectivité",
+   "format": "nombre",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "curseur",
+   "sur_carte": true,
+   "ordre": 8,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 74,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Type de prises",
+   "code": "type_prises",
+   "groupe": "Connectivité",
+   "format": "liste_multiple",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 9,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 75,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Port USB",
+   "code": "usb",
+   "groupe": "Connectivité",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 10,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 76,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Port série RS-232",
+   "code": "serie",
+   "groupe": "Connectivité",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 11,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 77,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Emplacement carte réseau (SNMP)",
+   "code": "carte_reseau",
+   "groupe": "Connectivité",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 12,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 78,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Supervision cloud",
+   "code": "cloud",
+   "groupe": "Connectivité",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 13,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 79,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Technologie de batterie",
+   "code": "type_batterie",
+   "groupe": "Batterie",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 14,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 80,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Autonomie à demi-charge",
+   "code": "autonomie",
+   "groupe": "Batterie",
+   "format": "nombre",
+   "unite": "min",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": true,
+   "ordre": 15,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 81,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Temps de recharge",
+   "code": "recharge",
+   "groupe": "Batterie",
+   "format": "nombre",
+   "unite": "h",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 16,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 82,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Batterie remplaçable à chaud",
+   "code": "echange_chaud",
+   "groupe": "Batterie",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 17,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 83,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Format",
+   "code": "format",
+   "groupe": "Design",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 18,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 84,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Affichage",
+   "code": "ecran",
+   "groupe": "Design",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 19,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 85,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Niveau sonore",
+   "code": "niveau_sonore",
+   "groupe": "Design",
+   "format": "nombre",
+   "unite": "dB",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 20,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 86,
+  "fields": {
+   "type_produit": 3,
+   "nom": "Température de fonctionnement",
+   "code": "temp_fonctionnement",
+   "groupe": "Conditions environnementales",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 21,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 87,
+  "fields": {
+   "type_produit": 4,
+   "nom": "Norme Wi-Fi",
+   "code": "norme_wifi",
+   "groupe": "Sans fil",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": true,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 0,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 88,
+  "fields": {
+   "type_produit": 4,
+   "nom": "Bandes de fréquence",
+   "code": "bandes",
+   "groupe": "Sans fil",
+   "format": "liste_multiple",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 1,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 89,
+  "fields": {
+   "type_produit": 4,
+   "nom": "Débit Wi-Fi maximal (cumulé)",
+   "code": "debit_max",
+   "groupe": "Sans fil",
+   "format": "nombre",
+   "unite": "Mbit/s",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "curseur",
+   "sur_carte": true,
+   "ordre": 2,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 90,
+  "fields": {
+   "type_produit": 4,
+   "nom": "MIMO",
+   "code": "mimo",
+   "groupe": "Sans fil",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 3,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 91,
+  "fields": {
+   "type_produit": 4,
+   "nom": "Clients simultanés",
+   "code": "clients_max",
+   "groupe": "Sans fil",
+   "format": "nombre",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 4,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 92,
+  "fields": {
+   "type_produit": 4,
+   "nom": "Ports Ethernet",
+   "code": "ports_ethernet",
+   "groupe": "Connectivité",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 5,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 93,
+  "fields": {
+   "type_produit": 4,
+   "nom": "Alimentation PoE",
+   "code": "alimentation_poe",
+   "groupe": "Puissance",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 6,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 94,
+  "fields": {
+   "type_produit": 4,
+   "nom": "Consommation maximale",
+   "code": "conso_max",
+   "groupe": "Puissance",
+   "format": "nombre",
+   "unite": "W",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 7,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 95,
+  "fields": {
+   "type_produit": 4,
+   "nom": "Usage",
+   "code": "usage",
+   "groupe": "Design",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "cases",
+   "sur_carte": true,
+   "ordre": 8,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 96,
+  "fields": {
+   "type_produit": 4,
+   "nom": "Montage",
+   "code": "montage",
+   "groupe": "Design",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 9,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 97,
+  "fields": {
+   "type_produit": 4,
+   "nom": "Gestion",
+   "code": "gestion",
+   "groupe": "Caractéristiques de gestion",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 10,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 98,
+  "fields": {
+   "type_produit": 5,
+   "nom": "Ports WAN",
+   "code": "ports_wan",
+   "groupe": "Connectivité",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": true,
+   "ordre": 0,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 99,
+  "fields": {
+   "type_produit": 5,
+   "nom": "Ports LAN",
+   "code": "ports_lan",
+   "groupe": "Connectivité",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": true,
+   "ordre": 1,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 100,
+  "fields": {
+   "type_produit": 5,
+   "nom": "Débit de routage",
+   "code": "debit_routage",
+   "groupe": "Performances",
+   "format": "nombre",
+   "unite": "Gbit/s",
+   "obligatoire": false,
+   "filtrable": true,
+   "type_filtre": "curseur",
+   "sur_carte": true,
+   "ordre": 2,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 101,
+  "fields": {
+   "type_produit": 5,
+   "nom": "Débit avec IDS/IPS activé",
+   "code": "debit_ips",
+   "groupe": "Performances",
+   "format": "nombre",
+   "unite": "Mbit/s",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 3,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 102,
+  "fields": {
+   "type_produit": 5,
+   "nom": "Appareils UniFi gérables",
+   "code": "appareils_geres",
+   "groupe": "Performances",
+   "format": "nombre",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 4,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 103,
+  "fields": {
+   "type_produit": 5,
+   "nom": "VPN intégré",
+   "code": "vpn",
+   "groupe": "Sécurité",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 5,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 104,
+  "fields": {
+   "type_produit": 5,
+   "nom": "Pare-feu / IDS-IPS",
+   "code": "pare_feu",
+   "groupe": "Sécurité",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 6,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 105,
+  "fields": {
+   "type_produit": 5,
+   "nom": "Format",
+   "code": "format",
+   "groupe": "Design",
+   "format": "liste",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 7,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 106,
+  "fields": {
+   "type_produit": 5,
+   "nom": "Alimentation",
+   "code": "alimentation",
+   "groupe": "Puissance",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 8,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 107,
+  "fields": {
+   "type_produit": 6,
+   "nom": "Onduleurs compatibles",
+   "code": "compatibilite",
+   "groupe": "Caractéristiques",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": true,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": true,
+   "ordre": 0,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 108,
+  "fields": {
+   "type_produit": 6,
+   "nom": "Technologie",
+   "code": "technologie_batterie",
+   "groupe": "Caractéristiques",
+   "format": "texte",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 1,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 109,
+  "fields": {
+   "type_produit": 6,
+   "nom": "Tension",
+   "code": "tension",
+   "groupe": "Caractéristiques",
+   "format": "nombre",
+   "unite": "V",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": true,
+   "ordre": 2,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 110,
+  "fields": {
+   "type_produit": 6,
+   "nom": "Capacité",
+   "code": "capacite_vah",
+   "groupe": "Caractéristiques",
+   "format": "nombre",
+   "unite": "VAh",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 3,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 111,
+  "fields": {
+   "type_produit": 6,
+   "nom": "Durée de vie typique",
+   "code": "duree_vie",
+   "groupe": "Caractéristiques",
+   "format": "nombre",
+   "unite": "ans",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 4,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.caracteristique",
+  "pk": 112,
+  "fields": {
+   "type_produit": 6,
+   "nom": "Remplaçable à chaud",
+   "code": "echange_chaud",
+   "groupe": "Caractéristiques",
+   "format": "booleen",
+   "unite": "",
+   "obligatoire": false,
+   "filtrable": false,
+   "type_filtre": "",
+   "sur_carte": false,
+   "ordre": 5,
+   "aide": ""
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 1,
+  "fields": {
+   "caracteristique": 3,
+   "valeur": "L2",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 2,
+  "fields": {
+   "caracteristique": 3,
+   "valeur": "L3",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 3,
+  "fields": {
+   "caracteristique": 5,
+   "valeur": "8 Go",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 4,
+  "fields": {
+   "caracteristique": 5,
+   "valeur": "16 Go",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 5,
+  "fields": {
+   "caracteristique": 5,
+   "valeur": "32 Go",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 6,
+  "fields": {
+   "caracteristique": 8,
+   "valeur": "Off-line",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 7,
+  "fields": {
+   "caracteristique": 8,
+   "valeur": "Line-interactive",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 8,
+  "fields": {
+   "caracteristique": 8,
+   "valeur": "On-line",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 9,
+  "fields": {
+   "caracteristique": 9,
+   "valeur": "Non géré",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 10,
+  "fields": {
+   "caracteristique": 9,
+   "valeur": "Smart (Easy Smart)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 11,
+  "fields": {
+   "caracteristique": 9,
+   "valeur": "Géré",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 12,
+  "fields": {
+   "caracteristique": 3,
+   "valeur": "L2+",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 13,
+  "fields": {
+   "caracteristique": 3,
+   "valeur": "L2/L3",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 14,
+  "fields": {
+   "caracteristique": 10,
+   "valeur": "Fast Ethernet (10/100)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 15,
+  "fields": {
+   "caracteristique": 10,
+   "valeur": "Gigabit Ethernet (10/100/1000)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 16,
+  "fields": {
+   "caracteristique": 10,
+   "valeur": "2.5 Gigabit Ethernet",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 17,
+  "fields": {
+   "caracteristique": 10,
+   "valeur": "10 Gigabit Ethernet",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 18,
+  "fields": {
+   "caracteristique": 12,
+   "valeur": "SFP",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 19,
+  "fields": {
+   "caracteristique": 12,
+   "valeur": "SFP+",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 20,
+  "fields": {
+   "caracteristique": 12,
+   "valeur": "SFP28",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 21,
+  "fields": {
+   "caracteristique": 12,
+   "valeur": "QSFP+",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 22,
+  "fields": {
+   "caracteristique": 14,
+   "valeur": "IEEE 802.3af (PoE)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 23,
+  "fields": {
+   "caracteristique": 14,
+   "valeur": "IEEE 802.3at (PoE+)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 24,
+  "fields": {
+   "caracteristique": 14,
+   "valeur": "IEEE 802.3bt (PoE++)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 25,
+  "fields": {
+   "caracteristique": 27,
+   "valeur": "Bureau",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 26,
+  "fields": {
+   "caracteristique": 27,
+   "valeur": "Rack 1U",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 27,
+  "fields": {
+   "caracteristique": 27,
+   "valeur": "Rack 2U",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 28,
+  "fields": {
+   "caracteristique": 28,
+   "valeur": "Sans ventilateur (silencieux)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 29,
+  "fields": {
+   "caracteristique": 28,
+   "valeur": "Ventilé",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 30,
+  "fields": {
+   "caracteristique": 34,
+   "valeur": "HD (1366 x 768)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 31,
+  "fields": {
+   "caracteristique": 34,
+   "valeur": "Full HD (1920 x 1080)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 32,
+  "fields": {
+   "caracteristique": 34,
+   "valeur": "WUXGA (1920 x 1200)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 33,
+  "fields": {
+   "caracteristique": 34,
+   "valeur": "2.2K (2240 x 1400)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 34,
+  "fields": {
+   "caracteristique": 34,
+   "valeur": "2.8K (2880 x 1800)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 35,
+  "fields": {
+   "caracteristique": 39,
+   "valeur": "Intel Celeron",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 36,
+  "fields": {
+   "caracteristique": 39,
+   "valeur": "Intel Core i3",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 37,
+  "fields": {
+   "caracteristique": 39,
+   "valeur": "Intel Core i5",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 38,
+  "fields": {
+   "caracteristique": 39,
+   "valeur": "Intel Core i7",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 39,
+  "fields": {
+   "caracteristique": 39,
+   "valeur": "Intel Core Ultra 5",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 40,
+  "fields": {
+   "caracteristique": 39,
+   "valeur": "Intel Core Ultra 7",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 41,
+  "fields": {
+   "caracteristique": 39,
+   "valeur": "AMD Ryzen 5",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 42,
+  "fields": {
+   "caracteristique": 39,
+   "valeur": "AMD Ryzen 7",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 43,
+  "fields": {
+   "caracteristique": 5,
+   "valeur": "4 Go",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 44,
+  "fields": {
+   "caracteristique": 5,
+   "valeur": "64 Go",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 45,
+  "fields": {
+   "caracteristique": 46,
+   "valeur": "128 Go SSD",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 46,
+  "fields": {
+   "caracteristique": 46,
+   "valeur": "256 Go SSD",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 47,
+  "fields": {
+   "caracteristique": 46,
+   "valeur": "512 Go SSD",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 48,
+  "fields": {
+   "caracteristique": 46,
+   "valeur": "1 To SSD",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 49,
+  "fields": {
+   "caracteristique": 46,
+   "valeur": "2 To SSD",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 50,
+  "fields": {
+   "caracteristique": 49,
+   "valeur": "Windows 11 Famille",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 51,
+  "fields": {
+   "caracteristique": 49,
+   "valeur": "Windows 11 Pro",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 52,
+  "fields": {
+   "caracteristique": 49,
+   "valeur": "FreeDOS",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 53,
+  "fields": {
+   "caracteristique": 49,
+   "valeur": "Sans système",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 54,
+  "fields": {
+   "caracteristique": 50,
+   "valeur": "Wi-Fi 5 (802.11ac)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 55,
+  "fields": {
+   "caracteristique": 50,
+   "valeur": "Wi-Fi 6 (802.11ax)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 56,
+  "fields": {
+   "caracteristique": 50,
+   "valeur": "Wi-Fi 6E (802.11ax)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 57,
+  "fields": {
+   "caracteristique": 50,
+   "valeur": "Wi-Fi 7 (802.11be)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 58,
+  "fields": {
+   "caracteristique": 58,
+   "valeur": "AZERTY (français)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 59,
+  "fields": {
+   "caracteristique": 58,
+   "valeur": "QWERTY (US international)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 60,
+  "fields": {
+   "caracteristique": 58,
+   "valeur": "QWERTY (arabe)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 61,
+  "fields": {
+   "caracteristique": 68,
+   "valeur": "Sinusoïdale pure",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 62,
+  "fields": {
+   "caracteristique": 68,
+   "valeur": "Sinusoïdale simulée",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 63,
+  "fields": {
+   "caracteristique": 74,
+   "valeur": "IEC C13",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 64,
+  "fields": {
+   "caracteristique": 74,
+   "valeur": "IEC C19",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 65,
+  "fields": {
+   "caracteristique": 74,
+   "valeur": "Française / Schuko (type E/F)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 66,
+  "fields": {
+   "caracteristique": 74,
+   "valeur": "Bornier",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 67,
+  "fields": {
+   "caracteristique": 83,
+   "valeur": "Tour",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 68,
+  "fields": {
+   "caracteristique": 83,
+   "valeur": "Rack 1U",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 69,
+  "fields": {
+   "caracteristique": 83,
+   "valeur": "Rack 2U",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 70,
+  "fields": {
+   "caracteristique": 83,
+   "valeur": "Rack / tour convertible",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 71,
+  "fields": {
+   "caracteristique": 84,
+   "valeur": "Voyants LED",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 72,
+  "fields": {
+   "caracteristique": 84,
+   "valeur": "Écran LCD",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 73,
+  "fields": {
+   "caracteristique": 87,
+   "valeur": "Wi-Fi 5 (802.11ac)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 74,
+  "fields": {
+   "caracteristique": 87,
+   "valeur": "Wi-Fi 6 (802.11ax)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 75,
+  "fields": {
+   "caracteristique": 87,
+   "valeur": "Wi-Fi 6E (802.11ax)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 76,
+  "fields": {
+   "caracteristique": 87,
+   "valeur": "Wi-Fi 7 (802.11be)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 77,
+  "fields": {
+   "caracteristique": 88,
+   "valeur": "2,4 GHz",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 78,
+  "fields": {
+   "caracteristique": 88,
+   "valeur": "5 GHz",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 79,
+  "fields": {
+   "caracteristique": 88,
+   "valeur": "6 GHz",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 80,
+  "fields": {
+   "caracteristique": 93,
+   "valeur": "IEEE 802.3af (PoE)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 81,
+  "fields": {
+   "caracteristique": 93,
+   "valeur": "IEEE 802.3at (PoE+)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 82,
+  "fields": {
+   "caracteristique": 93,
+   "valeur": "IEEE 802.3bt (PoE++)",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 83,
+  "fields": {
+   "caracteristique": 93,
+   "valeur": "PoE passif 24 V",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 84,
+  "fields": {
+   "caracteristique": 95,
+   "valeur": "Intérieur",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 85,
+  "fields": {
+   "caracteristique": 95,
+   "valeur": "Extérieur",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 86,
+  "fields": {
+   "caracteristique": 105,
+   "valeur": "Bureau",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.valeurautorisee",
+  "pk": 87,
+  "fields": {
+   "caracteristique": 105,
+   "valeur": "Rack 1U",
+   "variantes": [],
+   "ordre": 0
+  }
+ },
+ {
+  "model": "catalogue.categorie",
+  "pk": 1,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:20.096Z",
+   "modifie_le": "2026-11-08T18:04:20.096Z",
+   "nom": "Réseau",
+   "slug": "reseau",
+   "parent": null,
+   "type_produit": null,
+   "image": "",
+   "icone": "",
+   "chemin_boutique": "",
+   "texte_intro": "",
+   "texte_bas_page": "",
+   "seo_titre": "",
+   "seo_description": "",
+   "ordre": 0,
+   "active": true,
+   "reglementee": false,
+   "taux_commission_defaut": null,
+   "etats_autorises": []
+  }
+ },
+ {
+  "model": "catalogue.categorie",
+  "pk": 2,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:20.099Z",
+   "modifie_le": "2026-11-08T18:04:20.099Z",
+   "nom": "Switches",
+   "slug": "switches",
+   "parent": 1,
+   "type_produit": 1,
+   "image": "",
+   "icone": "",
+   "chemin_boutique": "",
+   "texte_intro": "",
+   "texte_bas_page": "",
+   "seo_titre": "",
+   "seo_description": "",
+   "ordre": 0,
+   "active": true,
+   "reglementee": false,
+   "taux_commission_defaut": null,
+   "etats_autorises": []
+  }
+ },
+ {
+  "model": "catalogue.categorie",
+  "pk": 3,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:20.101Z",
+   "modifie_le": "2026-11-08T18:04:20.101Z",
+   "nom": "Informatique",
+   "slug": "informatique",
+   "parent": null,
+   "type_produit": null,
+   "image": "",
+   "icone": "",
+   "chemin_boutique": "",
+   "texte_intro": "",
+   "texte_bas_page": "",
+   "seo_titre": "",
+   "seo_description": "",
+   "ordre": 1,
+   "active": true,
+   "reglementee": false,
+   "taux_commission_defaut": null,
+   "etats_autorises": []
+  }
+ },
+ {
+  "model": "catalogue.categorie",
+  "pk": 4,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:20.103Z",
+   "modifie_le": "2026-11-08T18:04:20.103Z",
+   "nom": "Ordinateurs portables",
+   "slug": "ordinateurs-portables",
+   "parent": 3,
+   "type_produit": 2,
+   "image": "",
+   "icone": "",
+   "chemin_boutique": "informatique/ordinateurs/ordinateurs-portables",
+   "texte_intro": "",
+   "texte_bas_page": "",
+   "seo_titre": "",
+   "seo_description": "",
+   "ordre": 0,
+   "active": true,
+   "reglementee": false,
+   "taux_commission_defaut": null,
+   "etats_autorises": []
+  }
+ },
+ {
+  "model": "catalogue.categorie",
+  "pk": 5,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:20.105Z",
+   "modifie_le": "2026-11-08T18:04:20.105Z",
+   "nom": "Énergie et onduleurs",
+   "slug": "energie-et-onduleurs",
+   "parent": null,
+   "type_produit": null,
+   "image": "",
+   "icone": "",
+   "chemin_boutique": "",
+   "texte_intro": "",
+   "texte_bas_page": "",
+   "seo_titre": "",
+   "seo_description": "",
+   "ordre": 2,
+   "active": true,
+   "reglementee": false,
+   "taux_commission_defaut": null,
+   "etats_autorises": []
+  }
+ },
+ {
+  "model": "catalogue.categorie",
+  "pk": 6,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:20.109Z",
+   "modifie_le": "2026-11-08T18:04:20.109Z",
+   "nom": "Onduleurs",
+   "slug": "onduleurs",
+   "parent": 5,
+   "type_produit": 3,
+   "image": "",
+   "icone": "",
+   "chemin_boutique": "",
+   "texte_intro": "",
+   "texte_bas_page": "",
+   "seo_titre": "",
+   "seo_description": "",
+   "ordre": 0,
+   "active": true,
+   "reglementee": false,
+   "taux_commission_defaut": null,
+   "etats_autorises": []
+  }
+ },
+ {
+  "model": "catalogue.categorie",
+  "pk": 7,
+  "fields": {
+   "cree_le": "2026-11-22T19:50:48.976Z",
+   "modifie_le": "2026-11-22T19:50:48.976Z",
+   "nom": "Points d'accès Wi-Fi",
+   "slug": "points-dacces-wi-fi",
+   "parent": 1,
+   "type_produit": 4,
+   "image": "",
+   "icone": "",
+   "chemin_boutique": "reseau/wi-fi/points-d-acces",
+   "texte_intro": "",
+   "texte_bas_page": "",
+   "seo_titre": "",
+   "seo_description": "",
+   "ordre": 0,
+   "active": true,
+   "reglementee": false,
+   "taux_commission_defaut": null,
+   "etats_autorises": []
+  }
+ },
+ {
+  "model": "catalogue.categorie",
+  "pk": 8,
+  "fields": {
+   "cree_le": "2026-11-22T19:50:48.980Z",
+   "modifie_le": "2026-11-22T19:50:48.981Z",
+   "nom": "Routeurs et passerelles",
+   "slug": "routeurs-et-passerelles",
+   "parent": 1,
+   "type_produit": 5,
+   "image": "",
+   "icone": "",
+   "chemin_boutique": "reseau/routage-et-securite",
+   "texte_intro": "",
+   "texte_bas_page": "",
+   "seo_titre": "",
+   "seo_description": "",
+   "ordre": 0,
+   "active": true,
+   "reglementee": false,
+   "taux_commission_defaut": null,
+   "etats_autorises": []
+  }
+ },
+ {
+  "model": "catalogue.categorie",
+  "pk": 9,
+  "fields": {
+   "cree_le": "2026-11-22T19:50:48.983Z",
+   "modifie_le": "2026-11-22T19:50:48.983Z",
+   "nom": "Batteries d'onduleur",
+   "slug": "batteries-donduleur",
+   "parent": 5,
+   "type_produit": 6,
+   "image": "",
+   "icone": "",
+   "chemin_boutique": "energie-et-onduleurs/batteries/batteries-onduleur",
+   "texte_intro": "",
+   "texte_bas_page": "",
+   "seo_titre": "",
+   "seo_description": "",
+   "ordre": 0,
+   "active": true,
+   "reglementee": false,
+   "taux_commission_defaut": null,
+   "etats_autorises": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 1,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:24.889Z",
+   "modifie_le": "2026-11-08T18:04:24.889Z",
+   "nom": "Ubiquiti",
+   "slug": "ubiquiti",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 2,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:24.918Z",
+   "modifie_le": "2026-11-08T18:04:24.918Z",
+   "nom": "TP-Link",
+   "slug": "tp-link",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 3,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:24.934Z",
+   "modifie_le": "2026-11-08T18:04:24.934Z",
+   "nom": "HP",
+   "slug": "hp",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 4,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:24.953Z",
+   "modifie_le": "2026-11-08T18:04:24.953Z",
+   "nom": "Lenovo",
+   "slug": "lenovo",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 5,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:24.971Z",
+   "modifie_le": "2026-11-08T18:04:24.971Z",
+   "nom": "APC",
+   "slug": "apc",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 6,
+  "fields": {
+   "cree_le": "2026-11-08T18:04:24.988Z",
+   "modifie_le": "2026-11-08T18:04:24.988Z",
+   "nom": "Eaton",
+   "slug": "eaton",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 7,
+  "fields": {
+   "cree_le": "2026-11-22T18:31:02.412Z",
+   "modifie_le": "2026-11-22T18:31:02.413Z",
+   "nom": "Dell",
+   "slug": "dell",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 8,
+  "fields": {
+   "cree_le": "2026-11-22T18:31:02.615Z",
+   "modifie_le": "2026-11-22T18:31:02.615Z",
+   "nom": "Cisco",
+   "slug": "cisco",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 9,
+  "fields": {
+   "cree_le": "2026-11-22T18:31:02.861Z",
+   "modifie_le": "2026-11-22T18:31:02.861Z",
+   "nom": "Mecer",
+   "slug": "mecer",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 10,
+  "fields": {
+   "cree_le": "2026-11-22T18:32:33.987Z",
+   "modifie_le": "2026-11-22T18:32:33.987Z",
+   "nom": "Asus",
+   "slug": "asus",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 11,
+  "fields": {
+   "cree_le": "2026-11-22T18:32:34.012Z",
+   "modifie_le": "2026-11-22T18:32:34.012Z",
+   "nom": "Acer",
+   "slug": "acer",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ },
+ {
+  "model": "catalogue.marque",
+  "pk": 12,
+  "fields": {
+   "cree_le": "2026-11-22T18:32:34.043Z",
+   "modifie_le": "2026-11-22T18:32:34.043Z",
+   "nom": "MSI",
+   "slug": "msi",
+   "logo": "",
+   "description": "",
+   "site_officiel": "",
+   "pays": "",
+   "page_active": true,
+   "recommandee": false,
+   "ordre": 0,
+   "distributeurs_agrees": []
+  }
+ }
+]

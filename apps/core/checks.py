@@ -44,6 +44,10 @@ def services_reels(app_configs, **kwargs):
         alertes.append(Warning("Les acheteurs peuvent confirmer eux-mêmes un paiement simulé.",
                                hint="ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE=false (serveur de recette uniquement).",
                                id="rohstore.W010"))
+    if getattr(settings, "ROHSTORE_CODES_RECETTE", False):
+        alertes.append(Warning("Les codes de vérification (inscription, connexion, personnel) sont affichés à l'écran.",
+                               hint="Site de recette uniquement : ROHSTORE_CODES_RECETTE=false dès que SMS et e-mail sont branchés.",
+                               id="rohstore.W011"))
     if not settings.ROHSTORE_2FA_PERSONNEL:
         alertes.append(Warning("La double authentification du personnel est désactivée.", id="rohstore.W009"))
     return alertes

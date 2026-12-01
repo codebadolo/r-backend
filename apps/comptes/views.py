@@ -21,6 +21,11 @@ from .models import Adresse, CodeVerification, Consentement, Entreprise, MembreE
 from .telephone import normaliser_telephone
 
 
+def _exposer_code():
+    """Code rendu dans la réponse : serveur de développement, ou site de recette sans fournisseur SMS/e-mail."""
+    return (settings.DEBUG and getattr(settings, "ROHSTORE_EXPOSER_CODE_DEV", False)) or getattr(settings, "ROHSTORE_CODES_RECETTE", False)
+
+
 def _reponse_session(user, code=status.HTTP_200_OK, request=None):
     token, _ = Token.objects.get_or_create(user=user)
     return Response({"token": token.key, "utilisateur": s.UtilisateurSerializer(user, context={"request": request}).data},
@@ -48,7 +53,7 @@ class DemandeCodeView(APIView):
         envoyer_direct("email" if "@" in dest else "sms", dest, texte, "code_verification", user)
         reponse = {"detail": "Si ce contact est connu, un code a été envoyé."}
         # Développement uniquement : aucun SMS réel n'est envoyé, le code est rendu pour pouvoir tester
-        if settings.DEBUG and getattr(settings, "ROHSTORE_EXPOSER_CODE_DEV", False):
+        if _exposer_code():
             reponse["code_dev"] = code
         return Response(reponse)
 
@@ -119,7 +124,7 @@ class ConnexionView(APIView):
                        "code_verification", user)
         reponse = {"double_authentification": True, "canal": canal, "destination": _masquer(destination),
                    "detail": "Un code de vérification vient de vous être envoyé."}
-        if settings.DEBUG and getattr(settings, "ROHSTORE_EXPOSER_CODE_DEV", False):
+        if _exposer_code():
             reponse["code_dev"] = code
         return Response(reponse)
 
