@@ -202,6 +202,17 @@ class ModerationAvisViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
         journaliser(f"moderation.{t}.{decision}", obj, request=request, motif=motif or "")
         return Response({"detail": "Décision enregistrée."})
 
+    @action(detail=False, methods=["get"], url_path="questions-en-attente")
+    def questions_en_attente(self, request):
+        """ADM-MOD-05 : questions et réponses publiques à modérer (une liste pour l'écran du back-office)."""
+        questions = [{"type": "question", "id": q.id, "texte": q.texte, "produit": q.produit.titre, "auteur": q.auteur.prenom,
+                      "cree_le": q.cree_le} for q in Question.objects.filter(statut=Moderation.EN_ATTENTE).select_related("produit", "auteur")[:200]]
+        reponses = [{"type": "reponse", "id": r.id, "texte": r.texte, "produit": r.question.produit.titre,
+                     "question": r.question.texte, "auteur": r.vendeur.nom_commercial if r.vendeur else r.auteur.prenom,
+                     "cree_le": r.cree_le}
+                    for r in Reponse.objects.filter(statut=Moderation.EN_ATTENTE).select_related("question__produit", "auteur", "vendeur")[:200]]
+        return Response(sorted(questions + reponses, key=lambda x: x["cree_le"]))
+
     @action(detail=False, methods=["get"])
     def files(self, request):
         return Response({

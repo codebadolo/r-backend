@@ -70,3 +70,16 @@ class Echanges(TestCase):
         agent.post(f"/api/admin/messages-signales/{msg['id']}/moderer/", {"masquer": True}, format="json")
         d = self.ca.get(f"/api/messages/conversations/{conv['id']}/").json()
         self.assertEqual(d["messages"][-1]["texte"], "Message masqué par RohStore.")
+
+
+class ModerationQuestions(TestCase):
+    def test_question_listee_puis_publiee(self):
+        p = f.produit()
+        c = f.client(f.utilisateur("Awa"))
+        c.post("/api/avis/questions/", {"produit": p.pk, "texte": "Ce switch gère-t-il les VLAN ?"}, format="json")
+        self.assertEqual(f.client().get(f"/api/avis/questions/?produit={p.pk}").json()["results"], [])  # pas encore publiée
+        agent = f.client(f.personnel("moderateur"))
+        file = agent.get("/api/admin/moderation/questions-en-attente/").json()
+        self.assertEqual(file[0]["type"], "question")
+        agent.post("/api/admin/moderation/decider/", {"type": "question", "id": file[0]["id"], "decision": "publier"}, format="json")
+        self.assertEqual(len(f.client().get(f"/api/avis/questions/?produit={p.pk}").json()["results"]), 1)

@@ -61,3 +61,26 @@ class EnvoiMessage(models.Model):
 
     class Meta:
         ordering = ["-cree_le"]
+
+
+class AbonnementNewsletter(models.Model):
+    """Newsletter (visiteurs compris) : double confirmation, désinscription en un clic, consentement horodaté."""
+
+    class Statut(models.TextChoices):
+        EN_ATTENTE = "en_attente", "En attente de confirmation"
+        CONFIRME = "confirme", "Confirmé"
+        DESABONNE = "desabonne", "Désabonné"
+
+    canal = models.CharField(max_length=20, choices=[("email", "E-mail"), ("sms", "SMS"), ("whatsapp", "WhatsApp")])
+    contact = models.CharField(max_length=254, db_index=True)
+    themes = models.JSONField(default=list, blank=True)
+    statut = models.CharField(max_length=20, choices=Statut.choices, default=Statut.EN_ATTENTE)
+    jeton = models.CharField(max_length=64, unique=True)
+    code_hash = models.CharField(max_length=64, blank=True)
+    consentement_le = models.DateTimeField(auto_now_add=True)
+    confirme_le = models.DateTimeField(null=True, blank=True)
+    desabonne_le = models.DateTimeField(null=True, blank=True)
+    ip = models.GenericIPAddressField(null=True, blank=True)
+
+    class Meta:
+        unique_together = ("canal", "contact")

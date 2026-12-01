@@ -89,3 +89,29 @@ class CodesRecette(TestCase):
     def test_jamais_en_production(self):
         r = f.client().post("/api/comptes/code/", {"destination": "70 55 66 78", "but": "inscription"}, format="json")
         self.assertNotIn("code_dev", r.json())
+
+
+class Demonstration(TestCase):
+    @override_settings(DEBUG=False, ROHSTORE_CODES_RECETTE=False)
+    def test_refusee_en_production(self):
+        with self.assertRaises(CommandError):
+            call_command("charger_demonstration", commandes=5, verbosity=0)
+
+    @override_settings(DEBUG=False, ROHSTORE_CODES_RECETTE=True)
+    def test_recette_mots_de_passe_forts(self):
+        import tempfile
+
+        from django.contrib.auth import authenticate
+
+        from apps.catalogue.models import Produit
+        from apps.core.management.commands.seed_demo import MOT_DE_PASSE as PUBLIC
+
+        with tempfile.TemporaryDirectory() as d:
+            fichier = f"{d}/ids.txt"
+            call_command("charger_demonstration", commandes=6, fichier=fichier, stdout=open(os.devnull, "w"))
+            mdp = open(fichier).read().split("Mot de passe commun : ")[1].split()[0]
+            self.assertEqual(oct(os.stat(fichier).st_mode)[-3:], "600")
+        self.assertGreater(Produit.objects.filter(statut="publiee").count(), 10)
+        self.assertNotEqual(mdp, "Demo2026rohstore")
+        self.assertIsNone(authenticate(identifiant="gerant-techburkina@demo.bf", password="Demo2026rohstore"))
+        self.assertIsNotNone(authenticate(identifiant="gerant-techburkina@demo.bf", password=mdp))

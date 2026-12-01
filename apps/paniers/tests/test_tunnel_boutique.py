@@ -127,3 +127,21 @@ class DevisSansOffrePrecise(TestCase):
         cv.post(f"/api/vendeur/devis/{devis['id']}/lignes/", {"lignes": [{"id": devis["lignes"][0]["id"], "prix_unitaire_ht": 0}]}, format="json")
         r = cv.post(f"/api/vendeur/devis/{devis['id']}/envoyer/", format="json")
         self.assertEqual(r.status_code, 400)
+
+
+class PiecesJointesDevis(TestCase):
+    def test_pieces_de_la_demande_visibles_par_le_vendeur(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        v = f.vendeur("Faso Pièces")
+        p = f.produit()
+        f.offre(v, p, 100000)
+        c = f.client(f.utilisateur("Awa"))
+        d = c.post("/api/devis/demandes/", {"nom": "Avec plan"}, format="json").json()
+        c.post(f"/api/devis/demandes/{d['id']}/lignes/", {"produit": p.pk, "quantite": 2}, format="json")
+        r = c.post(f"/api/devis/demandes/{d['id']}/pieces/", {"fichiers": [SimpleUploadedFile("plan.pdf", b"%PDF-1.4 test")]}, format="multipart")
+        self.assertEqual(r.status_code, 201, r.content)
+        self.assertEqual(r.json()["pieces"][0]["nom"], "plan.pdf")
+        c.post(f"/api/devis/demandes/{d['id']}/envoyer/", format="json")
+        devis = f.client(v.gerant).get("/api/vendeur/devis/").json()["results"][0]
+        self.assertEqual(devis["pieces_demande"][0]["nom"], "plan.pdf")

@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
+from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 
 from apps.commandes.serializers import CommandeSerializer
@@ -12,7 +13,7 @@ from apps.vendeurs.acces import EspaceVendeurMixin
 
 from . import serializers as s
 from . import services
-from .models import DemandeDevis, Devis, LigneDemande
+from .models import DemandeDevis, Devis, LigneDemande, PieceJointeDemande
 
 
 class DemandeDevisViewSet(viewsets.ModelViewSet):
@@ -40,7 +41,7 @@ class DemandeDevisViewSet(viewsets.ModelViewSet):
         self._brouillon(instance)
         instance.delete()
 
-    @action(detail=True, methods=["post"])
+    @action(detail=True, methods=["post"], parser_classes=[JSONParser, MultiPartParser, FormParser])
     def lignes(self, request, pk=None):
         demande = self.get_object()
         self._brouillon(demande)
@@ -48,6 +49,23 @@ class DemandeDevisViewSet(viewsets.ModelViewSet):
         ser.is_valid(raise_exception=True)
         ser.save(demande=demande)
         return Response(ser.data, status=status.HTTP_201_CREATED)
+
+    @action(detail=True, methods=["post"], parser_classes=[MultiPartParser, FormParser])
+    def pieces(self, request, pk=None):
+        """DEM-03 : pièces jointes de la demande (5 fichiers au plus, 10 Mo chacun)."""
+        demande = self.get_object()
+        self._brouillon(demande)
+        fichiers = request.FILES.getlist("fichiers")
+        if not fichiers:
+            raise ValidationError({"fichiers": "Aucun fichier reçu."})
+        if demande.pieces.count() + len(fichiers) > 5:
+            raise ValidationError({"fichiers": "5 pièces jointes au maximum par demande."})
+        for fichier in fichiers:
+            if fichier.size > 10 * 1024 * 1024:
+                raise ValidationError({"fichiers": f"« {fichier.name} » dépasse 10 Mo."})
+        for fichier in fichiers:
+            PieceJointeDemande.objects.create(demande=demande, fichier=fichier, nom=fichier.name[:255])
+        return Response(self.get_serializer(demande).data, status=status.HTTP_201_CREATED)
 
     @action(detail=True, methods=["delete"], url_path=r"lignes/(?P<ligne_id>\d+)")
     def supprimer_ligne(self, request, pk=None, ligne_id=None):

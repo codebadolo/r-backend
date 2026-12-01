@@ -31,6 +31,7 @@ x-backend: &backend
     DJANGO_ALLOWED_HOSTS: ${DOMAINE_API}
     CORS_ALLOWED_ORIGINS: https://${DOMAINE_BOUTIQUE},https://${DOMAINE_ADMIN}
     CSRF_TRUSTED_ORIGINS: https://${DOMAINE_API},https://${DOMAINE_ADMIN}
+    ROHSTORE_URL_BOUTIQUE: https://${DOMAINE_BOUTIQUE}
     # Recette (fournisseurs SMS / e-mail / paiement pas encore branchés) : un seul interrupteur RECETTE
     ROHSTORE_CODES_RECETTE: ${RECETTE:-false}
     ROHSTORE_PAIEMENT_SIMULATION_CONFIRMABLE: ${RECETTE:-false}

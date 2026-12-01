@@ -42,9 +42,19 @@ class DevisSerializer(serializers.ModelSerializer):
         model = Devis
         fields = ["id", "demande", "vendeur", "vendeur_nom", "version", "statut", "echeance_reponse", "valide_jusqu_au",
                   "frais_livraison_ttc", "conditions_paiement", "message", "demande_modification", "prix_cibles",
-                  "motif_refus", "envoye_le", "lignes", "totaux"]
+                  "motif_refus", "envoye_le", "lignes", "totaux", "pieces_demande"]
         read_only_fields = ["demande", "vendeur", "version", "statut", "echeance_reponse", "demande_modification",
                             "prix_cibles", "motif_refus", "envoye_le"]
+
+    pieces_demande = serializers.SerializerMethodField()
+
+    def get_pieces_demande(self, obj):
+        req = self.context.get("request")
+        url = lambda f: req.build_absolute_uri(f.url) if req else f.url  # noqa: E731
+        pieces = [{"nom": p.nom, "url": url(p.fichier)} for p in obj.demande.pieces.all()]
+        pieces += [{"nom": l.ligne_demande.piece_jointe.name.rsplit("/", 1)[-1], "url": url(l.ligne_demande.piece_jointe)}
+                   for l in obj.lignes.select_related("ligne_demande") if l.ligne_demande_id and l.ligne_demande.piece_jointe]
+        return pieces
 
     def get_vendeur_nom(self, obj):
         return obj.vendeur.nom_commercial if obj.vendeur else "RohStore — équipe commerciale"
@@ -61,8 +71,13 @@ class DemandeDevisSerializer(serializers.ModelSerializer):
         model = DemandeDevis
         fields = ["id", "numero", "nom", "entreprise", "date_livraison_souhaitee", "ville", "adresse", "budget_indicatif",
                   "mode_paiement_envisage", "message", "confier_rohstore", "statut", "envoyee_le", "lignes", "devis",
-                  "cree_le"]
+                  "pieces", "cree_le"]
         read_only_fields = ["numero", "statut", "envoyee_le"]
+
+    pieces = serializers.SerializerMethodField()
+
+    def get_pieces(self, obj):
+        return PieceJointeSerializer(obj.pieces.all(), many=True, context=self.context).data
 
     def get_devis(self, obj):
         # L'acheteur ne voit que les devis envoyés (pas les brouillons des vendeurs)

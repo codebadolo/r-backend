@@ -83,6 +83,7 @@ urlpatterns = [
     path("api/", include(litiges.urlpatterns_contact)),
     path("api/notifications/", include("apps.notifications.urls")),
     path("api/messages/", include(messagerie.urlpatterns)),
+    path("api/newsletter/", include("apps.notifications.urls_newsletter")),
     path("api/livraison/calcul/", livraisons.CalculateurLivraisonView.as_view(), name="calcul-livraison"),
     path("api/livraison/", include(livraison_public.urls)),
     path("api/promotions/en-cours/", PromotionsEnCoursView.as_view(), name="promotions-en-cours"),

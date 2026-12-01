@@ -197,6 +197,8 @@ DJANGO_ADMIN_URL = env("DJANGO_ADMIN_URL", "admin/").strip("/") + "/"
 
 # RECETTE uniquement (aucun fournisseur SMS / e-mail encore branché) : les codes à usage unique sont rendus
 # dans la réponse et affichés à l'écran. Ne jamais activer sur un site ouvert au public (check --deploy : W011).
+# Adresse publique de la boutique (liens dans les e-mails : confirmation newsletter…)
+ROHSTORE_URL_BOUTIQUE = env("ROHSTORE_URL_BOUTIQUE", "http://localhost:3102")
 ROHSTORE_CODES_RECETTE = env_bool("ROHSTORE_CODES_RECETTE", False)
 
 # SEC : double authentification du personnel opérateur (code à usage unique après le mot de passe)
