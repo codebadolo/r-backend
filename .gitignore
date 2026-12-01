@@ -10,3 +10,4 @@ media/
 .DS_Store
 deploiement/sauvegardes/
 .env.repetition
+deploiement/identifiants-demonstration.txt
