@@ -24,7 +24,8 @@ class Indicateurs(TestCase):
     def setUp(self):
         self.v = f.vendeur()
         self.acheteur = f.utilisateur()
-        self.maintenant = timezone.localtime()
+        # Midi : les ventes « début du jour + n minutes » sont toujours passées (le test échouait juste après minuit)
+        self.maintenant = timezone.localtime().replace(hour=12, minute=0, second=0, microsecond=0)
 
     def test_volume_commandes_panier_et_commissions_du_jour(self):
         debut = services.debut_du_jour(self.maintenant)

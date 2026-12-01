@@ -60,13 +60,25 @@ def envoyer(demande):
     return demande
 
 
+def _offre_du_vendeur(vendeur, produit):
+    """Offre que le vendeur propose sur ce produit (neuve d'abord) : la ligne du devis doit pouvoir être commandée."""
+    from apps.offres.models import Offre
+
+    offres = Offre.objects.achetables().filter(vendeur=vendeur, produit=produit)
+    return offres.filter(etat="neuf").first() or offres.first()
+
+
 def _initialiser_lignes(devis, lignes):
     for l in lignes:
-        prix = l.offre.prix_ht if l.offre_id else None
+        offre = l.offre if l.offre_id else None
+        if offre is None and devis.vendeur_id and l.produit_id:
+            # Demande sur un produit sans offre précise, attribuée à ce vendeur (meilleure offre ou vendeur souhaité)
+            offre = _offre_du_vendeur(devis.vendeur, l.produit)
         LigneDevis.objects.create(
-            devis=devis, ligne_demande=l, offre=l.offre, quantite=l.quantite, prix_unitaire_ht=prix,
+            devis=devis, ligne_demande=l, offre=offre, quantite=l.quantite,
+            prix_unitaire_ht=offre.prix_ht if offre else None,  # point de départ : le prix public du vendeur
             designation=l.produit.titre if l.produit_id else (l.designation or l.reference),
-            taux_tva=l.offre.taux_tva if l.offre_id else 18,
+            taux_tva=offre.taux_tva if offre else 18,
         )
 
 
@@ -96,8 +108,10 @@ def emettre(devis, auteur):
     if devis.statut not in (Devis.Statut.A_REPONDRE, Devis.Statut.MODIFICATION_DEMANDEE):
         raise RegleMetier("Ce devis ne peut plus être envoyé.")
     for l in devis.lignes.all():
-        if not l.declinee and l.prix_unitaire_ht is None:
+        if not l.declinee and not l.prix_unitaire_ht:
             raise RegleMetier(f"Indiquez un prix pour « {l.designation} » ou déclinez la ligne.")
+        if not l.declinee and devis.vendeur_id and l.offre_id is None:
+            raise RegleMetier(f"« {l.designation} » ne correspond à aucune de vos offres : créez l'offre ou déclinez la ligne.")
         if l.declinee and not l.motif_declin:
             raise RegleMetier("Le motif est obligatoire pour une ligne déclinée.")
     if devis.statut == Devis.Statut.MODIFICATION_DEMANDEE:

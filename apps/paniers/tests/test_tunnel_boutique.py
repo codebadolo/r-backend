@@ -85,3 +85,45 @@ class PanierConcurrent(TestCase):
         # Simule la course : la lecture initiale ne voit pas encore le panier de l'autre requête
         with mock.patch.object(Panier.objects, "filter", return_value=Panier.objects.none()):
             self.assertEqual(services.obtenir(requete).pk, existant.pk)
+
+
+class DevisSansOffrePrecise(TestCase):
+    """Demande sur un produit (sans offre choisie) : la ligne du devis reprend l'offre du vendeur attribué."""
+
+    def test_devis_commandable_au_prix_negocie(self):
+        v = f.vendeur("Faso Devis")
+        p = f.produit()
+        o = f.offre(v, p, 100000, stock=20)
+        acheteur = f.utilisateur("Awa")
+        adresse = f.adresse(acheteur)
+        c = f.client(acheteur)
+        d = c.post("/api/devis/demandes/", {"nom": "Projet", "ville": adresse.ville_id}, format="json").json()
+        c.post(f"/api/devis/demandes/{d['id']}/lignes/", {"produit": p.pk, "quantite": 10}, format="json")
+        c.post(f"/api/devis/demandes/{d['id']}/envoyer/", format="json")
+        cv = f.client(v.gerant)
+        devis = cv.get("/api/vendeur/devis/").json()["results"][0]
+        ligne = devis["lignes"][0]
+        self.assertEqual((ligne["offre"], ligne["prix_unitaire_ht"]), (o.pk, 100000))
+        cv.post(f"/api/vendeur/devis/{devis['id']}/lignes/", {"lignes": [{"id": ligne["id"], "remise_pct": 5}]}, format="json")
+        r = cv.post(f"/api/vendeur/devis/{devis['id']}/envoyer/", format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        r = c.post(f"/api/devis/demandes/{d['id']}/accepter-devis/", {"devis": devis["id"], "adresse_livraison": adresse.pk,
+                                                                     "moyen_paiement": "mobile_money", "accepte_cgv": True}, format="json")
+        self.assertEqual(r.status_code, 201, r.content)
+        l = r.json()["sous_commandes"][0]["lignes"][0]
+        self.assertEqual((l["prix_unitaire_ht"], l["quantite"]), (95000, 10))
+
+    def test_prix_zero_refuse_a_l_envoi(self):
+        v = f.vendeur("Faso Zero")
+        p = f.produit()
+        f.offre(v, p, 100000)
+        acheteur = f.utilisateur("Issa")
+        c = f.client(acheteur)
+        d = c.post("/api/devis/demandes/", {"nom": "Projet"}, format="json").json()
+        c.post(f"/api/devis/demandes/{d['id']}/lignes/", {"produit": p.pk, "quantite": 1}, format="json")
+        c.post(f"/api/devis/demandes/{d['id']}/envoyer/", format="json")
+        cv = f.client(v.gerant)
+        devis = cv.get("/api/vendeur/devis/").json()["results"][0]
+        cv.post(f"/api/vendeur/devis/{devis['id']}/lignes/", {"lignes": [{"id": devis["lignes"][0]["id"], "prix_unitaire_ht": 0}]}, format="json")
+        r = cv.post(f"/api/vendeur/devis/{devis['id']}/envoyer/", format="json")
+        self.assertEqual(r.status_code, 400)
