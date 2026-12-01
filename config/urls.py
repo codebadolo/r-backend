@@ -20,6 +20,7 @@ from apps.devis import urls as devis
 from apps.finances import urls as finances
 from apps.litiges import urls as litiges
 from apps.livraisons import views as livraisons
+from apps.messagerie import urls as messagerie
 from apps.offres import urls as offres
 from apps.paiements import urls as paiements
 from apps.pilotage import urls as pilotage
@@ -52,13 +53,14 @@ livraison_admin.register("modes-livraison-defaut", livraisons.ModeDefautViewSet,
 api_espace_vendeur = (
     vendeurs.urlpatterns_espace + offres.urlpatterns_espace + commandes.urlpatterns_espace + devis.urlpatterns_espace
     + finances.urlpatterns_espace + promotions.urlpatterns_espace + litiges.urlpatterns_espace + avis.urlpatterns_espace
-    + livraison_espace.urls
+    + livraison_espace.urls + messagerie.urlpatterns_espace
 )
 
 api_back_office = (
     comptes.urlpatterns_admin + vendeurs.urlpatterns_admin + catalogue.urlpatterns_admin + offres.urlpatterns_admin + commandes.urlpatterns_admin
     + paiements.urlpatterns_admin + devis.urlpatterns_admin + finances.urlpatterns_admin + promotions.urlpatterns_admin
     + litiges.urlpatterns_admin + avis.urlpatterns_admin + livraison_admin.urls + pilotage.urlpatterns_admin
+    + messagerie.urlpatterns_admin
 )
 
 urlpatterns = [
@@ -80,6 +82,7 @@ urlpatterns = [
     path("api/reclamations/", include(litiges.urlpatterns)),
     path("api/", include(litiges.urlpatterns_contact)),
     path("api/notifications/", include("apps.notifications.urls")),
+    path("api/messages/", include(messagerie.urlpatterns)),
     path("api/livraison/calcul/", livraisons.CalculateurLivraisonView.as_view(), name="calcul-livraison"),
     path("api/livraison/", include(livraison_public.urls)),
     path("api/promotions/en-cours/", PromotionsEnCoursView.as_view(), name="promotions-en-cours"),

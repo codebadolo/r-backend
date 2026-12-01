@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     "apps.notifications",
     "apps.pilotage",
     "apps.boutique",
+    "apps.messagerie",
 ]
 
 MIDDLEWARE = [
@@ -133,7 +134,7 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PAGINATION_CLASS": "apps.core.pagination.PaginationStandard",
     "PAGE_SIZE": 24,
-    "DEFAULT_THROTTLE_RATES": {"otp": "5/hour", "connexion": "20/hour"},
+    "DEFAULT_THROTTLE_RATES": {"otp": "5/hour", "connexion": "20/hour", "contact": "10/hour"},
     "EXCEPTION_HANDLER": "apps.core.exceptions.gestionnaire_exceptions",
 }
 

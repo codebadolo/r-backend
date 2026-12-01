@@ -4,6 +4,7 @@ TRANSACTIONNEL = "transactionnel"
 PROMOTIONNEL = "promotionnel"
 
 EVENEMENTS = {
+    "message.nouveau": (["plateforme", "email"], "Nouveau message de {expediteur} : {sujet}."),
     "code_verification": (["sms"], "Votre code RohStore : {code}. Valable {minutes} min."),
     "bienvenue": (["email", "whatsapp"], "Bienvenue sur RohStore, {prenom} !"),
     "securite.compte_bloque": (["email", "sms"], "Trop de tentatives : votre compte est bloqué {minutes} min."),

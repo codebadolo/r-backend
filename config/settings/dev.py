@@ -17,7 +17,7 @@ ROHSTORE_EXPOSER_CODE_DEV = True
 # Limites anti-abus relevées pour les tests locaux (production : otp 5/h, connexion 20/h, voir base.py)
 REST_FRAMEWORK = {  # noqa: F405
     **REST_FRAMEWORK,  # noqa: F405
-    "DEFAULT_THROTTLE_RATES": {**REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"], "otp": "100/hour", "connexion": "200/hour"},  # noqa: F405
+    "DEFAULT_THROTTLE_RATES": {**REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"], "otp": "100/hour", "connexion": "200/hour", "contact": "100/hour"},  # noqa: F405
 }
 
 # Paiements simulés confirmables depuis la boutique (boutons « simuler la réponse de l'opérateur »)

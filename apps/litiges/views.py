@@ -1,3 +1,4 @@
+import json
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import mixins, status, viewsets
@@ -5,6 +6,7 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from apps.commandes.models import Commande, LigneCommande, SousCommande
@@ -30,8 +32,14 @@ class ReclamationAcheteurViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
 
     def create(self, request, *args, **kwargs):
         sc = get_object_or_404(SousCommande, pk=request.data.get("sous_commande"), commande__acheteur=request.user)
+        brutes = request.data.get("lignes", [])
+        if isinstance(brutes, str):  # envoi multipart (photos jointes) : lignes transmises en JSON
+            try:
+                brutes = json.loads(brutes)
+            except ValueError:
+                raise ValidationError({"lignes": "Format des lignes invalide."})
         lignes = [(get_object_or_404(LigneCommande, pk=l["ligne"], sous_commande=sc), int(l["quantite"]))
-                  for l in request.data.get("lignes", [])]
+                  for l in brutes]
         if not lignes:
             raise ValidationError({"lignes": "Choisissez au moins un article."})
         r = services.ouvrir(sc, request.user, request.data.get("motif"), request.data.get("description", ""),
@@ -158,13 +166,17 @@ class ContactView(APIView):
     """AID-02 : formulaire de contact → ticket avec numéro de demande."""
 
     permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "contact"
 
     def post(self, request):
-        ser = s.TicketSerializer(data=request.data)
+        # « commande » est un NUMÉRO saisi par le client (RS…), pas l'identifiant attendu par le serializer
+        donnees = {k: v for k, v in request.data.items() if k != "commande"}
+        ser = s.TicketSerializer(data=donnees)
         ser.is_valid(raise_exception=True)
         commande = None
         if request.data.get("commande") and request.user.is_authenticated:
-            commande = Commande.objects.filter(numero=request.data["commande"], acheteur=request.user).first()
+            commande = Commande.objects.filter(numero=str(request.data["commande"]).strip(), acheteur=request.user).first()
         t = ser.save(numero=f"TK{timezone.localdate():%y%m}-{prochain('ticket'):05d}",
                      demandeur=request.user if request.user.is_authenticated else None, commande=commande)
         return Response({"numero": t.numero, "detail": "Votre demande a bien été reçue."}, status=status.HTTP_201_CREATED)
