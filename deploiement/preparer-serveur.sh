@@ -37,9 +37,9 @@ ufw allow 443/tcp
 ufw allow 443/udp
 ufw --force enable
 
-echo "== SSH : connexion par clé uniquement (mot de passe désactivé)"
+echo "== SSH : connexion par clé uniquement (mot de passe désactivé) — 01- : sshd retient la première valeur lue"
 if [ -s "/home/$UTILISATEUR/.ssh/authorized_keys" ]; then
-  cat > /etc/ssh/sshd_config.d/90-rohstore.conf <<'CONF'
+  cat > /etc/ssh/sshd_config.d/01-rohstore.conf <<'CONF'
 PasswordAuthentication no
 KbdInteractiveAuthentication no
 PermitRootLogin prohibit-password
