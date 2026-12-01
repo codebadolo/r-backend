@@ -4,6 +4,7 @@
 #   sh sauvegarde.sh boucle     → une sauvegarde par jour à SAUVEGARDE_HEURE (service « sauvegarde »)
 # Restauration : voir restaurer.sh et DEPLOIEMENT.md.
 set -eu
+umask 077  # sauvegardes lisibles par root seulement (données clients)
 
 DOSSIER=/sauvegardes
 JOURS="${SAUVEGARDE_JOURS:-14}"

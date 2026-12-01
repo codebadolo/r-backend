@@ -25,7 +25,9 @@ for projet in r-backend r-admin Projet-RohStore; do
 done
 
 echo "== Configuration de production"
-rsync -az -e "$SSH" --chmod=F600 "$ICI/.env.prod" "$SERVEUR:$DISTANT/r-backend/deploiement/.env.prod"
+# scp + chmod : le rsync de macOS (openrsync) ne connaît pas --chmod
+scp -q -i "$CLE" "$ICI/.env.prod" "$SERVEUR:$DISTANT/r-backend/deploiement/.env.prod"
+$SSH "$SERVEUR" "chmod 600 $DISTANT/r-backend/deploiement/.env.prod"
 
 echo "== Construction et démarrage"
 $SSH "$SERVEUR" "cd $DISTANT/r-backend/deploiement && docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build --remove-orphans && docker image prune -f >/dev/null && docker compose --env-file .env.prod -f docker-compose.prod.yml ps"
