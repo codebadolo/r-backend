@@ -21,6 +21,7 @@ from apps.finances import urls as finances
 from apps.litiges import urls as litiges
 from apps.livraisons import views as livraisons
 from apps.messagerie import urls as messagerie
+from apps.notifications import urls_newsletter as newsletter
 from apps.offres import urls as offres
 from apps.paiements import urls as paiements
 from apps.pilotage import urls as pilotage
@@ -60,7 +61,7 @@ api_back_office = (
     comptes.urlpatterns_admin + vendeurs.urlpatterns_admin + catalogue.urlpatterns_admin + offres.urlpatterns_admin + commandes.urlpatterns_admin
     + paiements.urlpatterns_admin + devis.urlpatterns_admin + finances.urlpatterns_admin + promotions.urlpatterns_admin
     + litiges.urlpatterns_admin + avis.urlpatterns_admin + livraison_admin.urls + pilotage.urlpatterns_admin
-    + messagerie.urlpatterns_admin
+    + messagerie.urlpatterns_admin + newsletter.urlpatterns_admin
 )
 
 urlpatterns = [

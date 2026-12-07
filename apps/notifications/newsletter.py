@@ -1,17 +1,25 @@
 """Newsletter : inscription (double confirmation), confirmation, désinscription en un clic."""
+import csv
 import hashlib
+import io
 import re
 import secrets
 
 from django.conf import settings
+from django.db.models import Count
+from django.http import HttpResponse
 from django.utils import timezone
-from rest_framework.exceptions import ValidationError
+from rest_framework import mixins, serializers, viewsets
+from rest_framework.decorators import action
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from apps.comptes.telephone import normaliser_telephone
+from apps.core.audit import journaliser
+from apps.core.permissions import RoleOperateur, a_role
 
 from .models import AbonnementNewsletter
 from .services import envoyer_direct
@@ -93,3 +101,63 @@ class ActionNewsletterView(APIView):
             a.statut, a.confirme_le = AbonnementNewsletter.Statut.CONFIRME, timezone.now()
         a.save()
         return Response({"id": a.pk, "statut": a.statut, "contact": a.contact, "jeton": a.jeton})
+
+
+# ----------------------------------------------------------------------------- Back-office (ADM-MKT : newsletter)
+class AbonnementAdminSerializer(serializers.ModelSerializer):
+    statut_libelle = serializers.CharField(source="get_statut_display", read_only=True)
+
+    class Meta:
+        model = AbonnementNewsletter
+        fields = ["id", "canal", "contact", "themes", "statut", "statut_libelle", "consentement_le", "confirme_le", "desabonne_le"]
+
+
+class AbonnementNewsletterAdminViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
+    """Inscrits à la newsletter : consultation, compteurs, export des confirmés, désinscription à la demande."""
+
+    queryset = AbonnementNewsletter.objects.order_by("-consentement_le")
+    serializer_class = AbonnementAdminSerializer
+    permission_classes = [RoleOperateur("marketing")]
+    filterset_fields = ["canal", "statut"]
+    search_fields = ["contact"]
+
+    def list(self, request, *args, **kwargs):
+        reponse = super().list(request, *args, **kwargs)
+        compteurs = dict(AbonnementNewsletter.objects.values_list("statut").annotate(n=Count("id")))
+        par_theme = {t: 0 for t in sorted(THEMES)}
+        for themes in AbonnementNewsletter.objects.filter(statut=AbonnementNewsletter.Statut.CONFIRME).values_list("themes", flat=True):
+            for t in themes or []:
+                if t in par_theme:
+                    par_theme[t] += 1
+        donnees = reponse.data if isinstance(reponse.data, dict) else {"results": reponse.data}
+        donnees["compteurs"] = {s: compteurs.get(s, 0) for s in AbonnementNewsletter.Statut.values}
+        donnees["par_theme"] = par_theme
+        reponse.data = donnees
+        return reponse
+
+    @action(detail=False, methods=["get"])
+    def export(self, request):
+        """Inscrits confirmés seulement (seuls destinataires légitimes d'un envoi). Données personnelles : marketing."""
+        if not a_role(request.user, "marketing"):
+            raise PermissionDenied("Export réservé au marketing.")
+        qs = self.filter_queryset(self.get_queryset()).filter(statut=AbonnementNewsletter.Statut.CONFIRME)
+        sortie = io.StringIO()
+        w = csv.writer(sortie, delimiter=";")
+        w.writerow(["canal", "contact", "themes", "consentement_le", "confirme_le"])
+        for a in qs:
+            w.writerow([a.canal, a.contact, ",".join(a.themes or []), f"{a.consentement_le:%d/%m/%Y %H:%M}",
+                        f"{a.confirme_le:%d/%m/%Y %H:%M}" if a.confirme_le else ""])
+        journaliser("newsletter.export", auteur=request.user, nombre=qs.count())
+        r = HttpResponse("﻿" + sortie.getvalue(), content_type="text/csv; charset=utf-8")
+        r["Content-Disposition"] = 'attachment; filename="newsletter-inscrits.csv"'
+        return r
+
+    @action(detail=True, methods=["post"])
+    def desinscrire(self, request, pk=None):
+        """Désinscription demandée par la personne (téléphone, e-mail au service client…)."""
+        a = self.get_object()
+        if a.statut != AbonnementNewsletter.Statut.DESABONNE:
+            a.statut, a.desabonne_le = AbonnementNewsletter.Statut.DESABONNE, timezone.now()
+            a.save(update_fields=["statut", "desabonne_le"])
+            journaliser("newsletter.desinscription", a, auteur=request.user, motif=request.data.get("motif", ""))
+        return Response(self.get_serializer(a).data)
