@@ -120,6 +120,7 @@ services:
         VITE_BACK_OFFICE_URL: https://${DOMAINE_ADMIN}
         VITE_PARCOURS_SIMULES: ${BOUTIQUE_PARCOURS_SIMULES:-false}
         VITE_RECETTE: ${RECETTE:-false}
+        VITE_AFFICHER_CATEGORIES_VIDES: ${BOUTIQUE_AFFICHER_CATEGORIES_VIDES:-false}
     image: rohstore/boutique:${VERSION:-latest}
     restart: unless-stopped
 
