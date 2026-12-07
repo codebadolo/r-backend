@@ -218,14 +218,11 @@ class MoiViewSet(viewsets.GenericViewSet):
 
     @action(detail=False, methods=["get"])
     def donnees(self, request):
-        """CPT-13 : téléchargement de ses données."""
-        user = request.user
-        return Response({
-            "profil": s.UtilisateurSerializer(user, context={"request": request}).data,
-            "adresses": s.AdresseSerializer(user.adresses.all(), many=True, context={"request": request}).data,
-            "consentements": s.ConsentementSerializer(user.consentements.all(), many=True).data,
-            "commandes": list(user.commandes.values("numero", "cree_le", "total_ttc")),
-        })
+        """CPT-13 : téléchargement de toutes ses données (même contenu que l'export du back-office)."""
+        from .donnees_personnelles import exporter
+
+        journaliser("donnees.export", request.user, auteur=request.user, origine="espace_client")
+        return Response(exporter(request.user))
 
 
 class ConsentementViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):

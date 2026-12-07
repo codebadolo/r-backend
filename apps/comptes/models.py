@@ -285,3 +285,43 @@ class Adresse(ModeleHorodate):
             "longitude": str(self.longitude) if self.longitude is not None else None,
             "consignes": self.consignes,
         }
+
+
+class DemandeDonnees(ModeleHorodate):
+    """ADM-USR-07 / CPT-13 : demande d'exercice des droits sur les données personnelles (loi n° 001-2021/AN)."""
+
+    class Type(models.TextChoices):
+        ACCES = "acces", "Accès (copie des données)"
+        RECTIFICATION = "rectification", "Rectification"
+        SUPPRESSION = "suppression", "Suppression du compte"
+        OPPOSITION = "opposition", "Opposition (prospection, traitements)"
+
+    class Statut(models.TextChoices):
+        RECUE = "recue", "Reçue"
+        EN_COURS = "en_cours", "En cours"
+        TRAITEE = "traitee", "Traitée"
+        REFUSEE = "refusee", "Refusée"
+
+    STATUTS_OUVERTS = (Statut.RECUE, Statut.EN_COURS)
+
+    numero = models.CharField(max_length=30, unique=True)
+    type = models.CharField(max_length=20, choices=Type.choices)
+    utilisateur = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                                    related_name="demandes_donnees")
+    contact = models.CharField(max_length=254, blank=True, help_text="Coordonnées au moment de la demande")
+    message = models.TextField(blank=True)
+    canal = models.CharField(max_length=20, default="espace_client",
+                             choices=[("espace_client", "Espace client"), ("email", "E-mail"), ("telephone", "Téléphone"),
+                                      ("courrier", "Courrier"), ("guichet", "Guichet")])
+    statut = models.CharField(max_length=20, choices=Statut.choices, default=Statut.RECUE, db_index=True)
+    echeance = models.DateField(help_text="Date limite de réponse (délai légal paramétrable)")
+    agent = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    reponse = models.TextField(blank=True, help_text="Réponse communiquée à la personne (motif obligatoire si refus)")
+    traitee_le = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["echeance", "-cree_le"]
+        verbose_name = "demande sur les données personnelles"
+
+    def __str__(self):
+        return self.numero

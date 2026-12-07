@@ -33,6 +33,8 @@ DEFAUTS = {
     "meilleure_offre_note_minimum": 3.0,
     "note_vendeur_minimum_avis": 5,
     "prix_anormal_ecart_pct": 50,
+    # Données personnelles (ADM-USR-07) : délai de réponse à vérifier avec le conseil juridique (loi n° 001-2021/AN)
+    "rgpd_delai_reponse_jours": 30,
     # Sécurité
     "connexion_max_echecs": 5,
     "connexion_blocage_minutes": 15,
